@@ -101,29 +101,34 @@
       "required_for": "fixture build (host only)",
       "version_policy": "Docker Engine supporting build/run; observed version recorded in CI",
       "source": "https://docs.docker.com/engine/",
-      "license": "Apache-2.0 (Docker/Moby engine; distribution terms may differ)"
+      "license": "Apache-2.0 (Docker/Moby engine; distribution terms may differ)",
+      "observed_version": "29.4.2"
     },
     {
       "id": "bash",
       "required_for": "fixture build wrapper",
       "version_policy": "Bash with arrays and pipefail; observed version recorded in CI",
       "source": "https://www.gnu.org/software/bash/",
-      "license": "GPL-3.0-or-later"
+      "license": "GPL-3.0-or-later",
+      "observed_version": "5.3.9(1)-release"
     },
     {
       "id": "coreutils",
       "required_for": "sort, sha256sum, cut",
-      "version_policy": "GNU coreutils; observed version recorded in CI",
-      "source": "https://www.gnu.org/software/coreutils/",
-      "license": "GPL-3.0-or-later"
+      "version_policy": "Compatible sort, sha256sum and cut; sort implementation observed in CI",
+      "source": "https://github.com/uutils/coreutils",
+      "license": "MIT (observed uutils sort); GNU alternative GPL-3.0-or-later",
+      "observed_version": "sort (uutils coreutils) 0.10.0"
     },
     {
       "id": "host-python",
       "required_for": "manifest read in fixture build",
       "version_policy": ">=3.11; observed version recorded in CI",
       "source": "https://www.python.org/",
-      "license": "PSF-2.0"
+      "license": "PSF-2.0",
+      "observed_version": "3.14.4"
     }
   ],
-  "package_license_evidence": "Kali and Debian source packages retain their individual licenses; installed copyright files under /usr/share/doc/<package>/copyright are authoritative. M03 does not replace a package-level SBOM or license audit."
+  "package_license_evidence": "Kali and Debian source packages retain their individual licenses; installed copyright files under /usr/share/doc/<package>/copyright are authoritative. M03 does not replace a package-level SBOM or license audit.",
+  "locked_rebuild_evidence": "https://github.com/Maloyroyorko/ReconBuster/actions/runs/49892660639"
 }
