@@ -1,0 +1,338 @@
+[
+  {
+    "id": "exact",
+    "target": "https://app.example.test/public",
+    "method": "GET",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "subpath",
+    "target": "https://app.example.test/public/docs",
+    "method": "HEAD",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "hostname_case",
+    "target": "https://APP.EXAMPLE.TEST/public",
+    "method": "HEAD",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "trailing_path_slash",
+    "target": "https://app.example.test/public/",
+    "method": "GET",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "explicit_port",
+    "target": "https://app.example.test:443/public",
+    "method": "GET",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "descendant",
+    "target": "https://one.lab.example.test/",
+    "method": "HEAD",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "nested_descendant",
+    "target": "https://two.one.lab.example.test:8443/",
+    "method": "HEAD",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "ipv4_exact",
+    "target": "http://192.0.2.10",
+    "method": "HEAD",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "ipv6_canonical",
+    "target": "https://[2001:0db8:0001:0:0:0:0:1]/",
+    "method": "GET",
+    "status": "eligible",
+    "reason": "fixture_scope_match"
+  },
+  {
+    "id": "prefix_boundary",
+    "target": "https://app.example.test/publicity",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "path_case",
+    "target": "https://app.example.test/Public",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "excluded_path",
+    "target": "https://app.example.test/public/private",
+    "method": "GET",
+    "status": "deny",
+    "reason": "explicit_exclusion"
+  },
+  {
+    "id": "excluded_subpath",
+    "target": "https://app.example.test/public/private/child",
+    "method": "HEAD",
+    "status": "deny",
+    "reason": "explicit_exclusion"
+  },
+  {
+    "id": "excluded_child",
+    "target": "https://blocked.lab.example.test/",
+    "method": "HEAD",
+    "status": "deny",
+    "reason": "explicit_exclusion"
+  },
+  {
+    "id": "excluded_ipv6",
+    "target": "https://[2001:db8:1::9]/",
+    "method": "GET",
+    "status": "deny",
+    "reason": "explicit_exclusion"
+  },
+  {
+    "id": "wildcard_apex",
+    "target": "https://lab.example.test/",
+    "method": "HEAD",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "exact_not_descendants",
+    "target": "https://child.app.example.test/public",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "near_suffix",
+    "target": "https://notlab.example.test/",
+    "method": "HEAD",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "foreign_suffix",
+    "target": "https://app.example.test.other.test/public",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "different_ip",
+    "target": "http://192.0.2.11/",
+    "method": "HEAD",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "different_ipv6_prefix",
+    "target": "https://[2001:db8:2::1]/",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "port_not_allowed",
+    "target": "https://app.example.test:8443/public",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "scheme_not_allowed",
+    "target": "http://app.example.test/public",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "head_only",
+    "target": "https://one.lab.example.test/",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "state_changing_method",
+    "target": "https://app.example.test/public",
+    "method": "POST",
+    "status": "deny",
+    "reason": "method_not_supported"
+  },
+  {
+    "id": "method_case",
+    "target": "https://app.example.test/public",
+    "method": "get",
+    "status": "deny",
+    "reason": "method_not_supported"
+  },
+  {
+    "id": "outside_path",
+    "target": "https://app.example.test/",
+    "method": "GET",
+    "status": "deny",
+    "reason": "no_matching_allow"
+  },
+  {
+    "id": "relative_url",
+    "target": "/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "credentials_in_url",
+    "target": "https://sample-user@app.example.test/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "encoded_path",
+    "target": "https://app.example.test/public/%20",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "path_dot_segment",
+    "target": "https://app.example.test/public/../else",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "duplicate_slash",
+    "target": "https://app.example.test/public//docs",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "query",
+    "target": "https://app.example.test/public?sample=value",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "fragment",
+    "target": "https://app.example.test/public#sample",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "host_trailing_dot",
+    "target": "https://app.example.test./public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "unicode_host",
+    "target": "https://éxample.test/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "idna_host",
+    "target": "https://xn--example.test/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "legacy_numeric",
+    "target": "http://192.0.2/",
+    "method": "HEAD",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "mapped_ipv6",
+    "target": "http://[::ffff:192.0.2.10]/",
+    "method": "HEAD",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "ipv6_zone",
+    "target": "https://[fe80::1%25test]/",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "bad_port",
+    "target": "https://app.example.test:65536/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "zero_port",
+    "target": "https://app.example.test:0/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "empty_port",
+    "target": "https://app.example.test:/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "leading_zero_port",
+    "target": "https://app.example.test:0443/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "newline",
+    "target": "https://app.example.test/public\n",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "backslash",
+    "target": "https://app.example.test/public\\docs",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "unbracketed_ipv6",
+    "target": "https://2001:db8:1::1/",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  },
+  {
+    "id": "unsupported_scheme",
+    "target": "ftp://app.example.test/public",
+    "method": "GET",
+    "status": "review",
+    "reason": "ambiguous_target"
+  }
+]

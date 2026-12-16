@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "policy_id": "synthetic-scope-v1",
+  "authority_ref": "synthetic-authorization-only",
+  "mode": "offline_fixture",
+  "valid_from": "2026-01-01T00:00:00Z",
+  "valid_until": "2027-01-01T00:00:00Z",
+  "allow": [
+    {"id": "exact-web", "host": {"kind": "dns_exact", "value": "app.example.test"},
+     "scheme": "https", "ports": [443], "methods": ["GET", "HEAD"], "paths": ["/public"]},
+    {"id": "descendant-web", "host": {"kind": "dns_descendants", "value": "lab.example.test"},
+     "scheme": "https", "ports": [443, 8443], "methods": ["HEAD"], "paths": ["/"]},
+    {"id": "ip-v4", "host": {"kind": "ip_exact", "value": "192.0.2.10"},
+     "scheme": "http", "ports": [80], "methods": ["HEAD"], "paths": ["/"]},
+    {"id": "ip-v6-net", "host": {"kind": "ip_network", "value": "2001:db8:1::/48"},
+     "scheme": "https", "ports": [443], "methods": ["GET"], "paths": ["/"]}
+  ],
+  "exclude": [
+    {"id": "private-path", "host": {"kind": "dns_exact", "value": "app.example.test"},
+     "paths": ["/public/private"]},
+    {"id": "excluded-child", "host": {"kind": "dns_exact", "value": "blocked.lab.example.test"},
+     "paths": ["/"]},
+    {"id": "excluded-ip", "host": {"kind": "ip_exact", "value": "2001:db8:1::9"},
+     "paths": ["/"]}
+  ]
+}

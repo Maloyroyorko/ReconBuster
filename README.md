@@ -14,7 +14,7 @@ Kali-first · Deterministic · AI-free · Local-first
 
 </div>
 
-> **Development status:** Kali development fixture verified. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
+> **Development status:** Offline scope policy in progress. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
 
 ## Overview
 
@@ -112,14 +112,14 @@ Reports will use a black-and-white Web Security Insights design, including reali
 
 ## Development status
 
-**Status: 3 of 28 milestones completed (10.7% by gate count).** M01–M03 are complete; no operational runtime is implemented. M02's [baseline verification](docs/m02-verification.md) and [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2) record the passing offline smoke suite. M03 verified the [pinned Kali development fixture](docs/kali-environment.md) and [dependency manifest](environment/tool-manifest.json); [verification evidence](docs/m03-verification.md) and [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3) record the results. M04 awaits the owner's explicit instruction. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
+**Status: 3 of 28 milestones completed (10.7% by gate count).** M01–M03 are complete; no operational runtime is implemented. M02's [baseline verification](docs/m02-verification.md) and [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2) record the passing offline smoke suite. M03 verified the [pinned Kali development fixture](docs/kali-environment.md) and [dependency manifest](environment/tool-manifest.json); [verification evidence](docs/m03-verification.md) and [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3) record the results. M04 is in progress ([issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4)); M05 remains planned. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
 
 | ID | Milestone | Status |
 | --- | --- | --- |
 | M01 | Charter and owner decisions | Complete |
 | M02 | Repository baseline | Complete |
 | M03 | Kali environment and tool manifest | Complete |
-| M04 | Authorization and scope engine | Planned |
+| M04 | Authorization and scope engine | In progress |
 | M05 | Observation model and schemas | Planned |
 | M06 | Workflow state and local storage | Planned |
 | M07 | Adapter SDK and capability registry | Planned |
@@ -145,7 +145,7 @@ Reports will use a black-and-white Web Security Insights design, including reali
 | M27 | v1.0 release decision | Planned |
 | M28 | Maintenance and roadmap | Planned |
 
-See [development instructions](docs/development.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md) for baseline checks. The development-only fixture has a [documented build and verification command](docs/kali-environment.md). There is no operational application installation command or release artifact yet. Installation, usage and configuration instructions will be documented only after their corresponding milestones are implemented and tested.
+The [offline scope policy](docs/scope-policy.md) describes the M04 decision component, not network authorization. See [development instructions](docs/development.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md) for baseline checks. The development-only fixture has a [documented build and verification command](docs/kali-environment.md). There is no operational application installation command or release artifact yet. Installation, usage and configuration instructions will be documented only after their corresponding milestones are implemented and tested.
 
 ## Authorized use and reporting
 

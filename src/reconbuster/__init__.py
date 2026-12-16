@@ -1,1 +1,1 @@
-"""ReconBuster repository baseline; no operational reconnaissance runtime."""
+"""ReconBuster development components; no operational reconnaissance runtime."""
