@@ -1,1 +1,177 @@
+<div align="center">
+
 # ReconBuster
+
+**Unified Web Reconnaissance Orchestrator**
+
+Kali-first · Deterministic · AI-free · Local-first
+
+**Created and maintained by Maloy Roy Orko — Web Security Insights**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-111111.svg)](LICENSE)
+[![Status: Planning](https://img.shields.io/badge/Status-Planning-555555.svg)](#development-status)
+[![Runtime: No AI](https://img.shields.io/badge/Runtime_No_AI-111111.svg)](#design-principles)
+
+</div>
+
+> **Development status:** project initialization. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
+
+## Overview
+
+ReconBuster is a proposed, modular reconnaissance and attack-surface intelligence platform for authorized web application security assessments and bug bounty research. It will combine public intelligence, approved offline artifacts, and explicitly authorized, bounded active observations into one structured application-specific workspace.
+
+Unlike a simple collection of scanning scripts, ReconBuster will use deterministic workflows, normalized records, evidence provenance, conditional task selection and deduplication to organize useful reconnaissance information. The system will distinguish observed facts, candidate assets, inferred technologies, configuration observations and items requiring human verification.
+
+ReconBuster is **reconnaissance-only**. It will not automatically exploit vulnerabilities, authenticate with discovered credentials, bypass protective infrastructure, claim third-party resources, or submit bug bounty findings.
+
+## Design principles
+
+- **Kali-first:** develop and validate a minimal local Kali Linux environment before expanding compatibility.
+- **No AI runtime:** no language models, machine-learning classifiers, embeddings, or AI API requirements.
+- **Local-first:** structured local datasets, deterministic workflow state, and encrypted or access-controlled evidence as appropriate.
+- **Evidence-driven:** each observation retains its source, collection timestamp, confidence and applicable limitations.
+- **Scope-aware:** candidate assets do not automatically become authorized targets; every live task must satisfy an explicit policy.
+- **Resumable and modular:** independent adapters, reason-coded task results, checkpoints and version-pinned dependencies.
+- **Privacy-conscious:** redact credential and sensitive-data indicators before ordinary logs, exports and reports.
+
+## Planned capabilities
+
+| Area | Intended coverage |
+| --- | --- |
+| Public intelligence | Domain and organization metadata, certificate transparency, historical DNS, archives and public provider observations |
+| Asset inventory | Passive candidates, authorized subdomain observations, DNS records, approved service metadata, IPv4 and IPv6 |
+| Infrastructure | HTTP, TLS, redirects, technology fingerprints, CDN/WAF, reverse proxy and load-balancer indicators |
+| URL and content intelligence | Historical URLs, approved links and resources, sitemap and robots metadata, management-interface indicators |
+| JavaScript | Approved client asset inventory, content hashes, offline parsing, comments, route references and dependency indicators |
+| API and identity | Published or provided API schemas, endpoint and parameter metadata, OAuth/OIDC/SAML and session architecture indicators |
+| Exposure review | Redacted potential secret indicators from approved artifacts and repositories, public security role contacts, authorized cloud metadata |
+| Security posture | Observable security headers, CSP, cookies, TLS, and potential dangling DNS indicators; advisory context and manual review recommendations |
+| Evidence and reporting | Unique per-application and per-asset inventories, source attribution, coverage state, change comparisons and branded PDF reports |
+
+## Intended architecture
+
+```
+CLI / local dashboard
+        |
+Policy and deterministic workflow state
+        |
+Public / import adapters     Approved live observation adapters
+        |                             |
+        +-------- Observation --------+
+                     |
+          Normalization and correlation
+                     |
+             Local evidence store
+                     |
+       Unique records and redacted reports
+```
+
+The planned initial stack is Python 3, typed schemas, SQLite, JSONL, isolated external-tool adapters and offline PDF rendering. Each tool or provider requires its own tested compatibility contract. No tool is considered supported merely because it appears in the design.
+
+### Operating modes
+
+| Mode | Intended behavior |
+| --- | --- |
+| Offline / import | Analyze provided artifacts and synthetic data without network calls |
+| Passive | Collect approved public-source intelligence through supported providers or imports |
+| Authorized active | Collect bounded metadata only from assets and request types explicitly permitted by policy |
+| Review | Inspect evidence, confidence, coverage and suggestions without automatically confirming vulnerabilities |
+
+The first development stages prioritize offline and synthetic fixtures. No live assessment adapter is to be enabled until its scope, limits, data-handling behavior and acceptance tests are verified.
+
+### Tool ecosystem
+
+The planned adapter catalog will evaluate complementary tools and providers grouped by capability: DNS and public datasets, HTTP/TLS metadata, approved link inventory, offline JavaScript and artifact analysis, published API schemas, component advisories, and report generation. Exact versions, licenses, API limits, compatibility and permitted modes will be recorded in the tested adapter manifest.
+
+Third-party tools retain their own licenses and terms. ReconBuster's MIT license does not relicense third-party tools, datasets, or services.
+
+### Proxy configuration
+
+A future approved-egress configuration may support trusted HTTP, HTTPS and SOCKS5 proxies where the adapter supports them. Routing is disabled by default; a configured required route must fail closed rather than silently falling back. No automatic public proxy-list ingestion, route rotation to evade safeguards, or credential disclosure to public relays is planned. Proxy secrets and provider credentials must remain outside source control.
+
+## Planned output organization
+
+Each project will have its own versioned local workspace, separate from the Git repository.
+
+```
+results/<application>/<run-id>/
+├── manifest.json
+├── inventory.sqlite
+├── coverage.jsonl
+├── assets/
+├── observations/
+├── evidence-redacted/
+├── reports/
+├── exports/
+└── logs-redacted/
+```
+
+The system will preserve provenance and distinguish historical records from current observations. It will generate application and per-asset inventory views, deduplicated records, redacted JSON/JSONL/CSV exports, and PDF summaries.
+
+Reports will use a black-and-white Web Security Insights design, including realistic coverage totals, uncertainty and explicit limitations. Potential indicators are not verified vulnerabilities.
+
+## Development status
+
+**Baseline: 0 of 28 milestones completed.** The project is in its planning and documentation phase. Milestone completion requires actual implementation, appropriate tests, documentation and review evidence; the presence of this README and license alone does not close a gate.
+
+| ID | Milestone | Status |
+| --- | --- | --- |
+| M01 | Charter and owner decisions | Planned |
+| M02 | Repository baseline | Planned |
+| M03 | Kali environment and tool manifest | Planned |
+| M04 | Authorization and scope engine | Planned |
+| M05 | Observation model and schemas | Planned |
+| M06 | Workflow state and local storage | Planned |
+| M07 | Adapter SDK and capability registry | Planned |
+| M08 | Network policy and proxy configuration | Planned |
+| M09 | Public provider ingestion | Planned |
+| M10 | DNS and candidate assets | Planned |
+| M11 | Authorized DNS and service observations | Planned |
+| M12 | HTTP and edge fingerprint inventory | Planned |
+| M13 | Historical URL and archive inventory | Planned |
+| M14 | Content and crawl inventory | Planned |
+| M15 | JavaScript and artifact inventory | Planned |
+| M16 | Parameter, API and identity maps | Planned |
+| M17 | Exposure and repository metadata | Planned |
+| M18 | Cloud, contacts and advisory maps | Planned |
+| M19 | Posture and takeover indicators | Planned |
+| M20 | Correlation, asset graph and coverage | Planned |
+| M21 | Per-application exports and evidence vault | Planned |
+| M22 | PDF reports and dashboard | Planned |
+| M23 | Regression and fixture benchmark | Planned |
+| M24 | Security hardening and packaging | Planned |
+| M25 | Alpha owner review | Planned |
+| M26 | Pilot approval and controlled rollout | Planned |
+| M27 | v1.0 release decision | Planned |
+| M28 | Maintenance and roadmap | Planned |
+
+There is no installation command or release artifact yet. Installation, usage and configuration instructions will be documented only after their corresponding milestones are implemented and tested.
+
+## Authorized use and reporting
+
+Use ReconBuster only for assets you own or have explicit permission to assess, within the applicable program rules. A discovery, public record, shared IP address, or third-party relationship does not grant testing authorization. Respect request limits and stop conditions. Never commit real assessment reports, raw secret values, session tokens, proxy credentials, or private evidence to a public repository.
+
+Report project bugs or documentation suggestions through the repository's Issues page; do not publish sensitive assessment evidence in public issues.
+
+## References
+
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
+- [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/)
+- [Kali Linux documentation](https://www.kali.org/docs/)
+- [ProjectDiscovery open-source tools](https://projectdiscovery.io/open-source)
+
+## Author & credits
+
+**Maloy Roy Orko — Web Security Insights**
+
+Project owner, creator and original project vision.
+
+- GitHub: [@Maloyroyorko](https://github.com/Maloyroyorko)
+- Project: [ReconBuster](https://github.com/Maloyroyorko/ReconBuster)
+
+## License
+
+ReconBuster is licensed under the [MIT License](LICENSE).
+
+Copyright © 2026 Maloy Roy Orko — Web Security Insights.
+
