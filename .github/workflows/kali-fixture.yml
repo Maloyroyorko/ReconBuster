@@ -1,0 +1,40 @@
+name: Kali development fixture
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kali-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve official Kali base
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/amd64 kalilinux/kali-last-release:amd64
+          ref=$(docker image inspect --format '{{index .RepoDigests 0}}' kalilinux/kali-last-release:amd64)
+          echo "KALI_REFERENCE=$ref"
+          echo "KALI_IMAGE=$ref" >> "$GITHUB_ENV"
+      - name: Build clean fixture
+        run: |
+          docker build --no-cache --platform linux/amd64 --build-arg "KALI_IMAGE=$KALI_IMAGE" -f environment/Dockerfile -t reconbuster-fixture environment
+      - name: Record versions and offline package inventory
+        run: |
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges reconbuster-fixture cat /etc/os-release
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges reconbuster-fixture dpkg-query -W python3 dpkg libsqlite3-0
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges reconbuster-fixture python3 -c 'import platform, sqlite3; print("PYTHON="+platform.python_version()); print("SQLITE="+sqlite3.sqlite_version)'
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges reconbuster-fixture dpkg-query -W -f='${binary:Package}=${Version}\n' | LC_ALL=C sort | sha256sum
+      - name: Run offline checks on Kali
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges -v "$PWD:/workspace:ro" reconbuster-fixture python3 -I -B scripts/check_environment.py --require-kali
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges -v "$PWD:/workspace:ro" reconbuster-fixture python3 -I -B -m unittest discover -s tests -p 'test_*.py' -v

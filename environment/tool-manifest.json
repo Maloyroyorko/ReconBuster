@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "owner": "Maloy Roy Orko — Web Security Insights",
+  "purpose": "development-only dependency inventory; no operational adapters",
+  "platform": "linux/amd64",
+  "base_image": {
+    "source": "https://hub.docker.com/r/kalilinux/kali-last-release",
+    "license": "Multiple package-specific licenses; see /usr/share/doc/*/copyright",
+    "reference": "kalilinux/kali-last-release:amd64",
+    "status": "resolution_pending"
+  },
+  "tools": [
+    {
+      "id": "python3",
+      "kind": "runtime",
+      "version_policy": ">=3.11",
+      "source": "https://www.python.org/",
+      "license": "PSF-2.0",
+      "required": true,
+      "status": "fixture_pending"
+    },
+    {
+      "id": "sqlite-library",
+      "kind": "stdlib",
+      "version_policy": "SQLite library bundled with Python",
+      "source": "https://sqlite.org/",
+      "license": "Public domain",
+      "required": true,
+      "status": "fixture_pending"
+    },
+    {
+      "id": "dpkg-query",
+      "kind": "executable",
+      "executable": "dpkg-query",
+      "version_policy": "From pinned Kali package inventory",
+      "source": "https://wiki.debian.org/Teams/Dpkg",
+      "license": "GPL-2.0-or-later",
+      "required": true,
+      "status": "fixture_pending"
+    },
+    {
+      "id": "git",
+      "kind": "executable",
+      "executable": "git",
+      "version_policy": "Not pinned or required at runtime",
+      "source": "https://git-scm.com/",
+      "license": "GPL-2.0-only",
+      "required": false,
+      "status": "deferred"
+    },
+    {
+      "id": "jq",
+      "kind": "executable",
+      "executable": "jq",
+      "version_policy": "Not pinned or required at runtime",
+      "source": "https://jqlang.org/",
+      "license": "MIT",
+      "required": false,
+      "status": "deferred"
+    },
+    {
+      "id": "sqlite3",
+      "kind": "executable",
+      "executable": "sqlite3",
+      "version_policy": "Optional CLI; not pinned or required",
+      "source": "https://sqlite.org/",
+      "license": "Public domain",
+      "required": false,
+      "status": "deferred"
+    }
+  ],
+  "deferred_capabilities": [
+    "public-source ingestion", "authorized network observations", "offline artifact analysis adapters",
+    "report rendering", "approved proxy routing"
+  ]
+}

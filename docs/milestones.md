@@ -3,7 +3,7 @@
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
 **Status:** 2/28 complete (7.1% by gate count; charter and repository baseline only)  
-**Completed:** M01, M02 | **Next:** M03, planned and not started  
+**Completed:** M01, M02 | **Current:** M03 in progress | **Next:** M04 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- |
 | M01 | Charter and owner decisions | — | Complete | Owner decisions, [MIT license](../LICENSE), [charter/threat model](charter.md), status ledger and [issue #1](https://github.com/Maloyroyorko/ReconBuster/issues/1) verified. |
 | M02 | Repository baseline | M01 | Complete | README, MIT license, security/contribution docs, ignore rules, issue templates, repository structure and documented offline CI smoke test; [verification](m02-verification.md), [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2), 6/6 local tests and successful GitHub Actions run. |
-| M03 | Kali environment and tool manifest | M02 | Planned | Clean reproducible Kali fixture build; manifest of dependencies, tool versions, sources and licenses; missing tools reported. |
+| M03 | Kali environment and tool manifest | M02 | In progress | Clean reproducible Kali fixture build; manifest of dependencies, tool versions, sources and licenses; missing tools reported. |
 | M04 | Authorization and scope engine | M01–M03 | Planned | Negative scope fixtures blocked before egress; ambiguous decisions visible; versioned policy and default deny. |
 | M05 | Observation model and schemas | M04 | Planned | Schema validation, migration and stable identifiers; provenance and sensitivity classification compulsory. |
 | M06 | Workflow state and local storage | M05 | Planned | Interrupted fixture resumes; identical input creates same semantic records; no duplicate completed tasks. |
@@ -64,4 +64,4 @@ M01 did not implement a runtime or perform live reconnaissance. M02 was opened s
 - [Actions run](https://github.com/Maloyroyorko/ReconBuster/actions/runs/49885350796): offline-smoke job completed successfully.
 - [Issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2): gate tracking and closure.
 
-M03 remains planned; no Kali environment, tool manifest, reconnaissance runtime or live assessment work has begun.
+M02 finished without Kali setup or live assessment. M03 was started separately by the owner in [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3).
