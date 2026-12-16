@@ -3,7 +3,7 @@
 **Revision:** 1.0  
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Decision date:** 2026-12-17 (Asia/Dhaka)  
-**Gate:** [M01 — Project charter and owner decisions](../issues/1) ([issue #1](https://github.com/Maloyroyorko/ReconBuster/issues/1))
+**Gate:** [M01 — Project charter and owner decisions (issue #1)](https://github.com/Maloyroyorko/ReconBuster/issues/1)
 
 ## 1. Owner decisions and baseline
 
