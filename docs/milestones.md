@@ -2,8 +2,8 @@
 
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
-**Status:** 1/28 complete (3.6% by count; documentation gate only)  
-**Completed:** M01 | **Current:** M02 in progress | **Next:** M03, planned and not started  
+**Status:** 2/28 complete (7.1% by gate count; charter and repository baseline only)  
+**Completed:** M01, M02 | **Next:** M03, planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -11,7 +11,7 @@
 | ID | Gate | Depends on | Status | Acceptance / evidence |
 | --- | --- | --- | --- | --- |
 | M01 | Charter and owner decisions | — | Complete | Owner decisions, [MIT license](../LICENSE), [charter/threat model](charter.md), status ledger and [issue #1](https://github.com/Maloyroyorko/ReconBuster/issues/1) verified. |
-| M02 | Repository baseline | M01 | In progress | README, license, security/contribution docs, ignore rules, issue templates and documented offline CI smoke test. |
+| M02 | Repository baseline | M01 | Complete | README, MIT license, security/contribution docs, ignore rules, issue templates, repository structure and documented offline CI smoke test; [verification](m02-verification.md), [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2), 6/6 local tests and successful GitHub Actions run. |
 | M03 | Kali environment and tool manifest | M02 | Planned | Clean reproducible Kali fixture build; manifest of dependencies, tool versions, sources and licenses; missing tools reported. |
 | M04 | Authorization and scope engine | M01–M03 | Planned | Negative scope fixtures blocked before egress; ambiguous decisions visible; versioned policy and default deny. |
 | M05 | Observation model and schemas | M04 | Planned | Schema validation, migration and stable identifiers; provenance and sensitivity classification compulsory. |
@@ -56,3 +56,12 @@
 - [MIT license](../LICENSE): copyright Maloy Roy Orko - Web Security Insights.
 
 M01 did not implement a runtime or perform live reconnaissance. M02 was opened separately by the owner in [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2).
+
+## M02 verification evidence
+
+- [Acceptance and verification report](m02-verification.md).
+- [Baseline commit](https://github.com/Maloyroyorko/ReconBuster/commit/fc650012a003b0b7333f339a20cdaca487f3408b): verified 18 file hashes against the local tested tree.
+- [Actions run](https://github.com/Maloyroyorko/ReconBuster/actions/runs/49885350796): offline-smoke job completed successfully.
+- [Issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2): gate tracking and closure.
+
+M03 remains planned; no Kali environment, tool manifest, reconnaissance runtime or live assessment work has begun.

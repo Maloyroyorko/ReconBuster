@@ -14,7 +14,7 @@ Kali-first · Deterministic · AI-free · Local-first
 
 </div>
 
-> **Development status:** repository baseline development. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
+> **Development status:** repository baseline complete. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
 
 ## Overview
 
@@ -112,12 +112,12 @@ Reports will use a black-and-white Web Security Insights design, including reali
 
 ## Development status
 
-**Status: 1 of 28 milestones completed (3.6% by gate count).** M01 is the completed documentation gate; no runtime is implemented. M02 is in progress with owner approval ([issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2)); M03 is not started. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
+**Status: 2 of 28 milestones completed (7.1% by gate count).** M01 and M02 are complete; no operational runtime is implemented. M02's [baseline verification](docs/m02-verification.md) and [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2) record the passing offline smoke suite. M03 awaits the owner's explicit instruction. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
 
 | ID | Milestone | Status |
 | --- | --- | --- |
 | M01 | Charter and owner decisions | Complete |
-| M02 | Repository baseline | In progress |
+| M02 | Repository baseline | Complete |
 | M03 | Kali environment and tool manifest | Planned |
 | M04 | Authorization and scope engine | Planned |
 | M05 | Observation model and schemas | Planned |
