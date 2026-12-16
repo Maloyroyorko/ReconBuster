@@ -6,18 +6,22 @@
   "base_image": {
     "source": "https://hub.docker.com/r/kalilinux/kali-last-release",
     "license": "Multiple package-specific licenses; see /usr/share/doc/*/copyright",
-    "reference": "kalilinux/kali-last-release:amd64",
-    "status": "resolution_pending"
+    "reference": "kalilinux/kali-last-release@sha256:b09160bee24f9245b079960ea699e5160177c76b3032d90db1180c4820aa7e40",
+    "status": "digest_pinned",
+    "release": "2026.4"
   },
   "tools": [
     {
       "id": "python3",
       "kind": "runtime",
-      "version_policy": ">=3.11",
+      "version_policy": ">=3.11 outside fixture; exact observed version inside",
       "source": "https://www.python.org/",
       "license": "PSF-2.0",
       "required": true,
-      "status": "fixture_pending"
+      "status": "observed_in_fixture",
+      "observed_version": "3.14.10",
+      "package": "python3",
+      "package_version": "3.14.8-1"
     },
     {
       "id": "sqlite-library",
@@ -26,7 +30,10 @@
       "source": "https://sqlite.org/",
       "license": "Public domain",
       "required": true,
-      "status": "fixture_pending"
+      "status": "observed_in_fixture",
+      "observed_version": "3.54.1",
+      "package": "libsqlite3-0:amd64",
+      "package_version": "3.54.1-2"
     },
     {
       "id": "dpkg-query",
@@ -36,7 +43,8 @@
       "source": "https://wiki.debian.org/Teams/Dpkg",
       "license": "GPL-2.0-or-later",
       "required": true,
-      "status": "fixture_pending"
+      "status": "observed_in_fixture",
+      "observed_package_version": "1.23.12+kali1"
     },
     {
       "id": "git",
@@ -46,7 +54,9 @@
       "source": "https://git-scm.com/",
       "license": "GPL-2.0-only",
       "required": false,
-      "status": "deferred"
+      "status": "deferred",
+      "observed_status": "missing",
+      "observed_version": null
     },
     {
       "id": "jq",
@@ -56,7 +66,9 @@
       "source": "https://jqlang.org/",
       "license": "MIT",
       "required": false,
-      "status": "deferred"
+      "status": "deferred",
+      "observed_status": "missing",
+      "observed_version": null
     },
     {
       "id": "sqlite3",
@@ -66,11 +78,52 @@
       "source": "https://sqlite.org/",
       "license": "Public domain",
       "required": false,
-      "status": "deferred"
+      "status": "deferred",
+      "observed_status": "missing",
+      "observed_version": null
     }
   ],
   "deferred_capabilities": [
-    "public-source ingestion", "authorized network observations", "offline artifact analysis adapters",
-    "report rendering", "approved proxy routing"
-  ]
+    "public-source ingestion",
+    "authorized network observations",
+    "offline artifact analysis adapters",
+    "report rendering",
+    "approved proxy routing"
+  ],
+  "package_repository": "kali-last-snapshot",
+  "added_packages_lock": "environment/packages.lock",
+  "package_inventory_sha256": "f461c72a33e9c1df9a1917192ddf5f23722703bb070aa90df81a9ac7da437fb4",
+  "package_inventory_format": "LC_ALL=C sorted dpkg-query binary:Package=Version lines, newline terminated",
+  "verification_source": "https://github.com/Maloyroyorko/ReconBuster/actions/runs/49892178730",
+  "host_tools": [
+    {
+      "id": "docker",
+      "required_for": "fixture build (host only)",
+      "version_policy": "Docker Engine supporting build/run; observed version recorded in CI",
+      "source": "https://docs.docker.com/engine/",
+      "license": "Apache-2.0 (Docker/Moby engine; distribution terms may differ)"
+    },
+    {
+      "id": "bash",
+      "required_for": "fixture build wrapper",
+      "version_policy": "Bash with arrays and pipefail; observed version recorded in CI",
+      "source": "https://www.gnu.org/software/bash/",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "coreutils",
+      "required_for": "sort, sha256sum, cut",
+      "version_policy": "GNU coreutils; observed version recorded in CI",
+      "source": "https://www.gnu.org/software/coreutils/",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "host-python",
+      "required_for": "manifest read in fixture build",
+      "version_policy": ">=3.11; observed version recorded in CI",
+      "source": "https://www.python.org/",
+      "license": "PSF-2.0"
+    }
+  ],
+  "package_license_evidence": "Kali and Debian source packages retain their individual licenses; installed copyright files under /usr/share/doc/<package>/copyright are authoritative. M03 does not replace a package-level SBOM or license audit."
 }

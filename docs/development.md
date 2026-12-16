@@ -9,6 +9,8 @@ Owner: **Maloy Roy Orko — Web Security Insights**.
 | `src/reconbuster/` | Reserved Python source namespace; M02 has no runtime. |
 | `config/` | Reserved configuration documentation; no live configuration. |
 | `tests/` | Standard-library tests. |
+| `environment/` | Pinned Kali fixture and dependency manifest. |
+| `scripts/` | Development-only presence checks and fixture verification. |
 | `tests/fixtures/` | Reserved for deterministic synthetic artifacts only. |
 | `docs/` | Charter, development instructions and gate evidence. |
 | `.github/` | Issue/PR templates and baseline CI. |
@@ -28,8 +30,6 @@ test; this is not Kali compatibility evidence. Checkout requires ordinary GitHub
 infrastructure; the smoke suite itself performs no network calls. CI grants only
 read access to repository contents and does not persist checkout credentials.
 
-The Python version floor is selected for standard-library TOML parsing, not a
-validated Kali support matrix. M03 is responsible for Kali reproducibility and
-the actual tool manifest. Packaging and a runnable CLI are later gates.
+The Python version floor is selected for standard-library TOML parsing. See the [Kali development fixture](kali-environment.md) and [tool manifest](../environment/tool-manifest.json) for the separate M03 build, version inventory and supported fixture platform. The baseline Ubuntu job is not Kali evidence. Packaging and a runnable CLI are later gates.
 
 See the [milestone ledger](milestones.md) and [security policy](../SECURITY.md).

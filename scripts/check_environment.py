@@ -47,6 +47,13 @@ def exit_status(records, require_kali=False, system=None, machine=None):
                    for r in records))
 
 
+def matches_fixture_versions(records, manifest):
+    expected = {t["id"]: t["observed_version"] for t in manifest["tools"]
+                if t["required"] and t.get("observed_version")}
+    actual = {r["id"]: r["version"] for r in records}
+    return all(actual.get(name) == version for name, version in expected.items())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-kali", action="store_true")
@@ -55,6 +62,9 @@ def main():
     records = inspect_tools(manifest)
     print(json.dumps({"schema_version": manifest["schema_version"],
                       "dependencies": records}, indent=2, sort_keys=True))
+    if args.require_kali and not matches_fixture_versions(records, manifest):
+        print("Fixture version drift; check pinned manifest.", file=sys.stderr)
+        return 1
     return exit_status(records, args.require_kali)
 
 

@@ -1,0 +1,15 @@
+libexpat1:amd64=2.11.0-2
+libffi8:amd64=3.8.0-2
+libncursesw6:amd64=6.6+20260608-2
+libpython3-stdlib:amd64=3.14.8-1
+libpython3.14-minimal:amd64=3.14.10-1
+libpython3.14-stdlib:amd64=3.14.10-1
+libreadline8t64:amd64=8.3-4
+libsqlite3-0:amd64=3.54.1-2
+media-types=14.0.0
+netbase=6.6
+python3-minimal=3.14.8-1
+python3.14-minimal=3.14.10-1
+python3.14=3.14.10-1
+python3=3.14.8-1
+readline-common=8.3-4

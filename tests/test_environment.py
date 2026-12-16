@@ -58,3 +58,32 @@ class EnvironmentBaseline(unittest.TestCase):
         fixture = (ROOT / "environment/Dockerfile").read_text()
         self.assertIn("USER 65534:65534", fixture)
         self.assertIn("apt-get install -y --no-install-recommends", fixture)
+
+    def test_pinned_base_and_packages(self):
+        fixture = (ROOT / "environment/Dockerfile").read_text()
+        self.assertRegex(MANIFEST["base_image"]["reference"], r"@sha256:[a-f0-9]{64}$")
+        self.assertIn("FROM " + MANIFEST["base_image"]["reference"], fixture)
+        self.assertRegex(MANIFEST["package_inventory_sha256"], r"^[a-f0-9]{64}$")
+        lock = (ROOT / MANIFEST["added_packages_lock"]).read_text().splitlines()
+        self.assertEqual(len(lock), len(set(lock)))
+        for entry in lock:
+            self.assertRegex(entry, r"^[a-z0-9.+-]+(?::amd64)?=[0-9a-zA-Z.+:~%-]+$")
+        for tool in MANIFEST["tools"]:
+            if tool.get("package"):
+                self.assertIn(tool["package"] + "=" + tool["package_version"], lock)
+
+    def test_exact_fixture_version_drift(self):
+        versions = {t["id"]: t.get("observed_version") for t in MANIFEST["tools"]}
+        actual = CHECK.inspect_tools(MANIFEST, locate=lambda name: name,
+                                     python_version=tuple(map(int, versions["python3"].split("."))),
+                                     sqlite_version=versions["sqlite-library"])
+        self.assertTrue(CHECK.matches_fixture_versions(actual, MANIFEST))
+        actual[0]["version"] = "0.0.0"
+        self.assertFalse(CHECK.matches_fixture_versions(actual, MANIFEST))
+
+    def test_offline_container_wrapper(self):
+        wrapper = (ROOT / "scripts/verify_fixture.sh").read_text()
+        for option in ("--no-cache", "--network none", "--read-only",
+                       "--cap-drop ALL", "--security-opt no-new-privileges"):
+            self.assertIn(option, wrapper)
+        self.assertIn("Package inventory drift", wrapper)
