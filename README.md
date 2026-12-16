@@ -14,7 +14,7 @@ Kali-first · Deterministic · AI-free · Local-first
 
 </div>
 
-> **Development status:** project initialization. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
+> **Development status:** repository baseline development. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
 
 ## Overview
 
@@ -112,12 +112,12 @@ Reports will use a black-and-white Web Security Insights design, including reali
 
 ## Development status
 
-**Status: 1 of 28 milestones completed (3.6% by gate count).** M01 is the completed documentation gate; no runtime is implemented. M02 remains planned and awaits the owner's explicit instruction. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
+**Status: 1 of 28 milestones completed (3.6% by gate count).** M01 is the completed documentation gate; no runtime is implemented. M02 is in progress with owner approval ([issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2)); M03 is not started. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
 
 | ID | Milestone | Status |
 | --- | --- | --- |
 | M01 | Charter and owner decisions | Complete |
-| M02 | Repository baseline | Planned |
+| M02 | Repository baseline | In progress |
 | M03 | Kali environment and tool manifest | Planned |
 | M04 | Authorization and scope engine | Planned |
 | M05 | Observation model and schemas | Planned |
@@ -145,13 +145,13 @@ Reports will use a black-and-white Web Security Insights design, including reali
 | M27 | v1.0 release decision | Planned |
 | M28 | Maintenance and roadmap | Planned |
 
-There is no installation command or release artifact yet. Installation, usage and configuration instructions will be documented only after their corresponding milestones are implemented and tested.
+See [development instructions](docs/development.md), [contributing](CONTRIBUTING.md), and [security policy](SECURITY.md) for baseline checks. There is no installation command or release artifact yet. Installation, usage and configuration instructions will be documented only after their corresponding milestones are implemented and tested.
 
 ## Authorized use and reporting
 
 Use ReconBuster only for assets you own or have explicit permission to assess, within the applicable program rules. A discovery, public record, shared IP address, or third-party relationship does not grant testing authorization. Respect request limits and stop conditions. Never commit real assessment reports, raw secret values, session tokens, proxy credentials, or private evidence to a public repository.
 
-Report project bugs or documentation suggestions through the repository's Issues page; do not publish sensitive assessment evidence in public issues.
+Report non-sensitive project bugs or documentation suggestions through the repository's Issues page. Follow the [security policy](SECURITY.md) for private vulnerability reporting; do not publish sensitive assessment evidence in public issues.
 
 ## References
 

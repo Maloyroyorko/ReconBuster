@@ -1,0 +1,13 @@
+[project]
+name = "reconbuster"
+version = "0.0.0"
+description = "Development baseline for the ReconBuster reconnaissance workspace"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Maloy Roy Orko — Web Security Insights" }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Maloyroyorko/ReconBuster"
+Issues = "https://github.com/Maloyroyorko/ReconBuster/issues"

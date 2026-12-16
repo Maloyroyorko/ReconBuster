@@ -1,0 +1,39 @@
+# Python and development artifacts
+__pycache__/
+*.py[cod]
+/.venv/
+/venv/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+/build/
+/dist/
+*.egg-info/
+.coverage
+/htmlcov/
+
+# Local settings and credentials (never track actual secrets)
+.env
+.env.*
+*.local.yaml
+*.local.yml
+/config/*.local.*
+/config/private/
+/proxies.local.*
+*.pem
+*.key
+
+# Local project data and evidence, never publish
+/results/
+/evidence/
+/logs/
+/exports/
+/reports/
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor / OS
+.DS_Store
+/.idea/
+/.vscode/
