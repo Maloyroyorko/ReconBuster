@@ -112,11 +112,11 @@ Reports will use a black-and-white Web Security Insights design, including reali
 
 ## Development status
 
-**Baseline: 0 of 28 milestones completed.** The project is in its planning and documentation phase. Milestone completion requires actual implementation, appropriate tests, documentation and review evidence; the presence of this README and license alone does not close a gate.
+**Status: 1 of 28 milestones completed (3.6% by gate count).** M01 is the completed documentation gate; no runtime is implemented. M02 remains planned and awaits the owner's explicit instruction. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
 
 | ID | Milestone | Status |
 | --- | --- | --- |
-| M01 | Charter and owner decisions | Planned |
+| M01 | Charter and owner decisions | Complete |
 | M02 | Repository baseline | Planned |
 | M03 | Kali environment and tool manifest | Planned |
 | M04 | Authorization and scope engine | Planned |
