@@ -1,0 +1,58 @@
+# ReconBuster — Milestone Ledger
+
+**Owner:** Maloy Roy Orko — Web Security Insights  
+**Plan revision:** 1.0  
+**Status:** 1/28 complete (3.6% by count; documentation gate only)  
+**Completed:** M01 | **Next:** M02, planned and not started  
+**Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
+
+## Gates
+
+| ID | Gate | Depends on | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| M01 | Charter and owner decisions | — | Complete | Owner decisions, [MIT license](../LICENSE), [charter/threat model](charter.md), status ledger and [issue #1](https://github.com/Maloyroyorko/ReconBuster/issues/1) verified. |
+| M02 | Repository baseline | M01 | Planned | README, license, security/contribution docs, ignore rules, issue templates and documented offline CI smoke test. |
+| M03 | Kali environment and tool manifest | M02 | Planned | Clean reproducible Kali fixture build; manifest of dependencies, tool versions, sources and licenses; missing tools reported. |
+| M04 | Authorization and scope engine | M01–M03 | Planned | Negative scope fixtures blocked before egress; ambiguous decisions visible; versioned policy and default deny. |
+| M05 | Observation model and schemas | M04 | Planned | Schema validation, migration and stable identifiers; provenance and sensitivity classification compulsory. |
+| M06 | Workflow state and local storage | M05 | Planned | Interrupted fixture resumes; identical input creates same semantic records; no duplicate completed tasks. |
+| M07 | Adapter SDK and capability registry | M03–M06 | Planned | Mocked contracts for valid/malformed/empty/oversized/failed outputs; eligible modes documented. |
+| M08 | Network policy and proxy configuration | M04–M07 | Planned | Controlled local route fixture, required-route failure blocks, no silent fallback or credentials in logs. |
+| M09 | Public provider ingestion | M05–M08 | Planned | Synthetic provider replay, quotas, missing keys, stale/duplicate records, and explicit failure states. |
+| M10 | DNS and candidate assets | M09 | Planned | Controlled fixtures for DNS metadata, wildcard observations, IPv6 and stale records; candidates not auto-authorized. |
+| M11 | Authorized DNS and service observations | M08–M10 | Planned | Controlled local fixtures assert authorized targets, metadata-only collection and budgets. |
+| M12 | HTTP and edge fingerprint inventory | M11 | Planned | Fixtures distinguish status/redirects, metadata and uncertain provider fingerprints; blocked off-scope destinations. |
+| M13 | Historical URL and archive inventory | M09–M12 | Planned | Archive import, historical/current distinction, meaningful URL variation and normalized records. |
+| M14 | Content and crawl inventory | M08–M13 | Planned | Local fixtures prove approved links, methods and paths only; no state-changing navigation. |
+| M15 | JavaScript and artifact inventory | M13–M14 | Planned | Offline fixture parsing, hashes, source references, comments and metadata; no script execution. |
+| M16 | Parameter, API and identity maps | M13–M15 | Planned | Provided contract/HAR fixtures parse, sensitive values redacted; no live API actions. |
+| M17 | Exposure and repository metadata | M15–M16 | Planned | Approved-artifact synthetic secret indicators; no raw values in exports or credential-validation calls. |
+| M18 | Cloud, contacts and advisory maps | M09–M17 | Planned | Owner-provided cloud export and public role contacts; advisory context only and no resource mutation. |
+| M19 | Posture and takeover indicators | M10–M18 | Planned | Header/TLS/DNS fixture observations; missing control vs verified vulnerability distinguished; no resource claims. |
+| M20 | Correlation, asset graph and coverage | M05–M19 | Planned | Deterministic dedup, source evidence links and explicit coverage state for every expected check. |
+| M21 | Per-application exports and evidence vault | M20 | Planned | Two projects remain isolated; redacted unique records and semantic checksum reproducibility. |
+| M22 | PDF reports and dashboard | M21 | Planned | Reports render/open; totals reconcile to actual dataset, coverage limits visible, no synthetic live results. |
+| M23 | Regression and fixture benchmark | M04–M22 | Planned | Positive/negative synthetic fixtures, scoped local lab, classifier accuracy, repeatability, zero prohibited fixture requests. |
+| M24 | Security hardening and packaging | M03–M23 | Planned | Clean install, no embedded credentials, verified policy gates, SBOM, versioned release candidate. |
+| M25 | Alpha owner review | M23–M24 | Planned | Owner reviews exact offline/fixture evidence, documented limitations and enabled modes. |
+| M26 | Pilot approval and controlled rollout | M25 | Planned | Explicit owner approval, authorized policy/limits, validated stop controls and no unresolved blockers. |
+| M27 | v1.0 release decision | M26 | Planned | Owner approves exact tested artifact, supported modes, license and publication; tag matches tested commit. |
+| M28 | Maintenance and roadmap | M27 | Planned | Maintenance schedule, compatibility and deprecation tracking; adapter changes require regression evidence. |
+
+## Gate rules
+
+- Planned: work has not started. In progress: owner started the named gate. Blocked: requirements missing. Review: evidence awaits review. Complete: documented acceptance criteria met and verified.
+- Do not start the next milestone automatically; the owner explicitly starts each milestone.
+- This table tracks development gates, not percentage of completed product functionality.
+- M01 records the agreed product-design scope only. Live targets, proxy details, installation or scanner execution, pilot and release publication are not authorized by closing M01.
+- Tests and actual results are required for implementation gates. Do not count placeholders, simulated live output, unsupported adapters, or documentation alone as implementation.
+- Public GitHub must not receive real assessment evidence, provider keys, proxy credentials or raw secrets.
+
+## M01 decision evidence
+
+- [Issue #1](https://github.com/Maloyroyorko/ReconBuster/issues/1): owner decisions and documentation acceptance.
+- [Project charter](charter.md): product scope, MIT/credit, architecture and design-stage threat model.
+- [README](../README.md): project description and status.
+- [MIT license](../LICENSE): copyright Maloy Roy Orko - Web Security Insights.
+
+No runtime is implemented, no live reconnaissance was performed, and M02 remains unopened.
