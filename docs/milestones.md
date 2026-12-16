@@ -3,7 +3,7 @@
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
 **Status:** 3/28 complete (10.7% by gate count; charter, repository baseline and development fixture only)  
-**Completed:** M01, M02, M03 | **Current:** M04 in progress | **Next:** M05 planned and not started  
+**Completed:** M01, M02, M03 | **Current:** M04 blocked on Kali CI | **Next:** M05 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -13,7 +13,7 @@
 | M01 | Charter and owner decisions | — | Complete | Owner decisions, [MIT license](../LICENSE), [charter/threat model](charter.md), status ledger and [issue #1](https://github.com/Maloyroyorko/ReconBuster/issues/1) verified. |
 | M02 | Repository baseline | M01 | Complete | README, MIT license, security/contribution docs, ignore rules, issue templates, repository structure and documented offline CI smoke test; [verification](m02-verification.md), [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2), 6/6 local tests and successful GitHub Actions run. |
 | M03 | Kali environment and tool manifest | M02 | Complete | Digest-pinned Kali fixture, 15 added package pins and matching whole package-version inventory; [tool manifest](../environment/tool-manifest.json), [verification](m03-verification.md), [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3); 16/16 offline tests and both hosted locked-build CI checks passed. |
-| M04 | Authorization and scope engine | M01–M03 | In progress | Negative scope fixtures blocked before egress; ambiguous decisions visible; versioned policy and default deny. |
+| M04 | Authorization and scope engine | M01–M03 | Blocked | Offline scope evaluator implemented: versioned, default-deny policy; 48 synthetic fixture cases, 39 blocked before mock dispatch; 36/36 local and baseline CI tests. Pinned-Kali CI failed before tests due to registry HTTP 401 then 429. [Evidence](m04-verification.md), [issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4). |
 | M05 | Observation model and schemas | M04 | Planned | Schema validation, migration and stable identifiers; provenance and sensitivity classification compulsory. |
 | M06 | Workflow state and local storage | M05 | Planned | Interrupted fixture resumes; identical input creates same semantic records; no duplicate completed tasks. |
 | M07 | Adapter SDK and capability registry | M03–M06 | Planned | Mocked contracts for valid/malformed/empty/oversized/failed outputs; eligible modes documented. |
@@ -73,3 +73,12 @@ M02 finished without Kali setup or live assessment. M03 was started separately b
 - [Verification report](m03-verification.md) and [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3).
 
 M03 completed before scope implementation. M04 was opened separately by the owner in [issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4); no live reconnaissance adapter, network transport, real target requests or credential handling is authorized.
+
+## M04 verification evidence (implementation verified; Kali gate blocked)
+
+- [Scope policy specification](scope-policy.md), [implementation](../src/reconbuster/scope.py), [synthetic cases](../tests/fixtures/scope/cases.json) and [verification report](m04-verification.md).
+- [Implementation commit](https://github.com/Maloyroyorko/ReconBuster/commit/32156e5c66c3e2f9b361caf1a25f1186ed984436): 33/33 file hashes matched the tested local tree. [Hosted baseline](https://github.com/Maloyroyorko/ReconBuster/actions/runs/49904035125) succeeded with 36/36 tests.
+- [Pinned-Kali workflow](https://github.com/Maloyroyorko/ReconBuster/actions/runs/49904035439) failed before scope tests due to registry authentication (401 and then 429 on one retry). The pinned image and package lock are unchanged. No further registry retry is initiated while rate-limited.
+- [Issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4) remains open; closure requires successful pinned-Kali verification.
+
+M05 remains planned and not started. No live transport or M05 observation schema exists.
