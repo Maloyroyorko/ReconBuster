@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "routing": "disabled",
+  "verify_tls": true,
+  "route": null
+}

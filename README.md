@@ -14,7 +14,7 @@ Kali-first · Deterministic · AI-free · Local-first
 
 </div>
 
-> **Development status:** Offline fixture workflow storage and mock adapter SDK verified. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
+> **Development status:** Offline fixture workflow storage and mock adapter SDK verified; synthetic routing policy in progress. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
 
 ## Overview
 
@@ -87,7 +87,7 @@ Third-party tools retain their own licenses and terms. ReconBuster's MIT license
 
 ### Proxy configuration
 
-A future approved-egress configuration may support trusted HTTP, HTTPS and SOCKS5 proxies where the adapter supports them. Routing is disabled by default; a configured required route must fail closed rather than silently falling back. No automatic public proxy-list ingestion, route rotation to evade safeguards, or credential disclosure to public relays is planned. Proxy secrets and provider credentials must remain outside source control.
+The [M08 offline route policy](docs/network-policy.md) models only in-process fixture routes, not actual proxies. A future approved-egress configuration may support trusted HTTP, HTTPS and SOCKS5 proxies where the adapter supports them. Routing is disabled by default; a configured required route must fail closed rather than silently falling back. No automatic public proxy-list ingestion, route rotation to evade safeguards, or credential disclosure to public relays is planned. Proxy secrets and provider credentials must remain outside source control.
 
 ## Planned output organization
 
@@ -112,7 +112,7 @@ Reports will use a black-and-white Web Security Insights design, including reali
 
 ## Development status
 
-**Status: 7 of 28 milestones completed (25.0% by gate count).** M01–M07 are complete; no operational runtime is implemented. M02's [baseline verification](docs/m02-verification.md) and [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2) record the passing offline smoke suite. M03 verified the [pinned Kali development fixture](docs/kali-environment.md) and [dependency manifest](environment/tool-manifest.json); [verification evidence](docs/m03-verification.md) and [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3) record the results. M04's [offline scope evaluator](docs/scope-policy.md) is verified: 36/36 tests passed locally, on the hosted baseline, and inside the pinned Kali fixture after registry recovery ([M04 verification](docs/m04-verification.md), [issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4)). M05 verified [versioned observation schemas, stable IDs, provenance, sensitivity and explicit migration](docs/observation-model.md); 58/58 tests passed locally, on the hosted baseline and within the pinned Kali fixture ([M05 evidence](docs/m05-verification.md), [issue #5](https://github.com/Maloyroyorko/ReconBuster/issues/5)). M06 verified [offline workflow state and SQLite storage](docs/workflow-storage.md); 77/77 tests passed locally, on the hosted baseline and in the pinned Kali fixture, including interrupted transaction recovery and replay ([M06 evidence](docs/m06-verification.md), [issue #6](https://github.com/Maloyroyorko/ReconBuster/issues/6)). M07 verified the [offline mock adapter SDK and capability registry](docs/adapter-sdk.md); 99/99 tests passed locally, on the hosted baseline and in pinned Kali ([M07 evidence](docs/m07-verification.md), [issue #7](https://github.com/Maloyroyorko/ReconBuster/issues/7)). M08 remains planned and awaits owner instruction. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
+**Status: 7 of 28 milestones completed (25.0% by gate count).** M01–M07 are complete; no operational runtime is implemented. M02's [baseline verification](docs/m02-verification.md) and [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2) record the passing offline smoke suite. M03 verified the [pinned Kali development fixture](docs/kali-environment.md) and [dependency manifest](environment/tool-manifest.json); [verification evidence](docs/m03-verification.md) and [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3) record the results. M04's [offline scope evaluator](docs/scope-policy.md) is verified: 36/36 tests passed locally, on the hosted baseline, and inside the pinned Kali fixture after registry recovery ([M04 verification](docs/m04-verification.md), [issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4)). M05 verified [versioned observation schemas, stable IDs, provenance, sensitivity and explicit migration](docs/observation-model.md); 58/58 tests passed locally, on the hosted baseline and within the pinned Kali fixture ([M05 evidence](docs/m05-verification.md), [issue #5](https://github.com/Maloyroyorko/ReconBuster/issues/5)). M06 verified [offline workflow state and SQLite storage](docs/workflow-storage.md); 77/77 tests passed locally, on the hosted baseline and in the pinned Kali fixture, including interrupted transaction recovery and replay ([M06 evidence](docs/m06-verification.md), [issue #6](https://github.com/Maloyroyorko/ReconBuster/issues/6)). M07 verified the [offline mock adapter SDK and capability registry](docs/adapter-sdk.md); 99/99 tests passed locally, on the hosted baseline and in pinned Kali ([M07 evidence](docs/m07-verification.md), [issue #7](https://github.com/Maloyroyorko/ReconBuster/issues/7)). M08 is in progress ([issue #8](https://github.com/Maloyroyorko/ReconBuster/issues/8)); M09 remains planned. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
 
 | ID | Milestone | Status |
 | --- | --- | --- |
@@ -123,7 +123,7 @@ Reports will use a black-and-white Web Security Insights design, including reali
 | M05 | Observation model and schemas | Complete |
 | M06 | Workflow state and local storage | Complete |
 | M07 | Adapter SDK and capability registry | Complete |
-| M08 | Network policy and proxy configuration | Planned |
+| M08 | Network policy and proxy configuration | In progress |
 | M09 | Public provider ingestion | Planned |
 | M10 | DNS and candidate assets | Planned |
 | M11 | Authorized DNS and service observations | Planned |

@@ -8,5 +8,9 @@ provider keys and proxy settings must stay outside public source control.
 M07 publishes the [fixture capability catalog](fixture-capabilities.json); it
 mirrors the fixed offline registry and is not a plugin or executable config.
 
-No live runtime, real authorization verification, transport, or provider/proxy
+M08 documents [offline route configuration](../docs/network-policy.md) and
+fictional examples under tests/fixtures/routing. These are opaque in-process
+fixtures, not real proxy settings or authorization.
+
+No live runtime, real authorization verification, transport, or real provider/proxy
 configuration exists.

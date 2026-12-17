@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "routing": "required_proxy_fixture",
+  "verify_tls": true,
+  "route": {
+    "id": "fixture-route-approved",
+    "protocol": "https",
+    "owner_approved": true,
+    "credential_ref": "fixture-credential-example"
+  }
+}
