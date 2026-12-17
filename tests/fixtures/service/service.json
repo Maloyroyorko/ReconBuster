@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "target_id": "fixture-app",
+  "status": "ok",
+  "operation": "service",
+  "data": {
+    "port": 443,
+    "transport": "tcp",
+    "state": "observed",
+    "classification": "fixture_web",
+    "observed_at": "2026-01-02T03:00:00Z",
+    "source_ref": "fixture-service-example"
+  }
+}
