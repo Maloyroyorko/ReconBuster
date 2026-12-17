@@ -12,5 +12,8 @@ M08 documents [offline route configuration](../docs/network-policy.md) and
 fictional examples under tests/fixtures/routing. These are opaque in-process
 fixtures, not real proxy settings or authorization.
 
+M09 publishes the [fixture provider catalog](fixture-providers.json); no live
+providers, API keys or provider endpoints are supported. See [provider replay](../docs/provider-replay.md).
+
 No live runtime, real authorization verification, transport, or real provider/proxy
 configuration exists.

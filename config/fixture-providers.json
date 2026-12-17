@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "limits": {
+    "responses": 16,
+    "response_bytes": 262144,
+    "records_per_response": 64,
+    "unique_records": 256,
+    "max_age_seconds": 31536000
+  },
+  "providers": [
+    {
+      "id": "fixture-provider-coverage",
+      "capability_id": "fixture-coverage",
+      "key_required": false,
+      "max_requests": 4
+    },
+    {
+      "id": "fixture-provider-metadata",
+      "capability_id": "fixture-metadata",
+      "key_required": true,
+      "max_requests": 8
+    }
+  ]
+}

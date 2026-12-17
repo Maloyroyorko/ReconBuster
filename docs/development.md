@@ -6,7 +6,7 @@ Owner: **Maloy Roy Orko — Web Security Insights**.
 
 | Path | Purpose |
 | --- | --- |
-| `src/reconbuster/` | Development namespace; pure offline scope, observation model and synthetic SQLite fixture store mock adapter result SDK and offline route policy, no live runtime. |
+| `src/reconbuster/` | Development namespace; pure offline scope, observation model and synthetic SQLite fixture store mock adapter result SDK, offline route policy and synthetic provider replay, no live runtime. |
 | `config/` | Versioned scope-policy documentation and offline fixture capability catalog; no live configuration. |
 | `tests/` | Standard-library tests. |
 | `schemas/` | Versioned synthetic observation JSON Schema documents. |
@@ -25,13 +25,15 @@ python3 -I -B -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 No package installation, reconnaissance tools, provider keys, proxy settings or
-target access are needed. Tests inspect repository metadata, fixture records, pure scope decisions observation validation/migration and temporary SQLite fixture storage mock adapter result contracts and in-process route fixtures; no target access occurs.
+target access are needed. Tests inspect repository metadata, fixture records, pure scope decisions observation validation/migration and temporary SQLite fixture storage mock adapter result contracts, in-process route fixtures and synthetic provider responses; no target access occurs.
 The GitHub Actions workflow uses an Ubuntu hosted runner solely for this baseline
 test; this is not Kali compatibility evidence. Checkout requires ordinary GitHub
 infrastructure; the smoke suite itself performs no network calls. CI grants only
 read access to repository contents and does not persist checkout credentials.
 
 The Python version floor is selected for standard-library TOML parsing. See the [Kali development fixture](kali-environment.md) and [tool manifest](../environment/tool-manifest.json) for the separate M03 build, version inventory and supported fixture platform. The baseline Ubuntu job is not Kali evidence. Packaging and a runnable CLI are later gates.
+
+See [provider replay](provider-replay.md) for M09 synthetic provider ingestion and quota accounting.
 
 See the [network policy](network-policy.md) for M08 fail-closed fixture routing.
 

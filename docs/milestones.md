@@ -3,7 +3,7 @@
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
 **Status:** 8/28 complete (28.6% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK and synthetic routing policy only)  
-**Completed:** M01, M02, M03, M04, M05, M06, M07, M08 | **Next:** M09 planned and not started  
+**Completed:** M01, M02, M03, M04, M05, M06, M07, M08 | **Current:** M09 in progress | **Next:** M10 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -18,7 +18,7 @@
 | M06 | Workflow state and local storage | M05 | Complete | Interrupted fixture resumes; identical input creates same semantic records; no duplicate completed tasks. 77/77 tests in local, hosted and pinned Kali environments; see [M06 evidence](m06-verification.md). |
 | M07 | Adapter SDK and capability registry | M03–M06 | Complete | Mock result contract v1, three fixture-only capabilities, six result states, bounds and context validation; 99/99 tests locally and on both hosted workflows. [Evidence](m07-verification.md), [issue #7](https://github.com/Maloyroyorko/ReconBuster/issues/7). |
 | M08 | Network policy and proxy configuration | M04–M07 | Complete | Versioned offline in-process routing policy; default disabled, fresh scope evaluation, required-route failure blocks without fallback, no credential references in results/logs. 123/123 tests in local and both hosted environments. [Evidence](m08-verification.md), [issue #8](https://github.com/Maloyroyorko/ReconBuster/issues/8). |
-| M09 | Public provider ingestion | M05–M08 | Planned | Synthetic provider replay, quotas, missing keys, stale/duplicate records, and explicit failure states. |
+| M09 | Public provider ingestion | M05–M08 | In progress | Synthetic provider replay, quotas, missing keys, stale/duplicate records, and explicit failure states. |
 | M10 | DNS and candidate assets | M09 | Planned | Controlled fixtures for DNS metadata, wildcard observations, IPv6 and stale records; candidates not auto-authorized. |
 | M11 | Authorized DNS and service observations | M08–M10 | Planned | Controlled local fixtures assert authorized targets, metadata-only collection and budgets. |
 | M12 | HTTP and edge fingerprint inventory | M11 | Planned | Fixtures distinguish status/redirects, metadata and uncertain provider fingerprints; blocked off-scope destinations. |
@@ -116,3 +116,5 @@ M08 was opened separately by the owner in [issue #8](https://github.com/Maloyroy
 - [Implementation commit](https://github.com/Maloyroyorko/ReconBuster/commit/2dabc4c514600d3898438f8aa8625a7863a15e40), [issue #8](https://github.com/Maloyroyorko/ReconBuster/issues/8), [verification](m08-verification.md) and [network policy contract](network-policy.md).
 - All ten added/changed implementation blobs matched local hashes. 123/123 passed locally, [hosted baseline](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50079997397) and [pinned Kali](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50079997488), including all 24 new routing tests. Kali package inventory matches M03.
 - Routing is an in-process fixture only, not live proxy or transport support. No real endpoints, credentials, network access, provider ingestion or M09 work. M09 remains planned and not started.
+
+M09 was opened separately by the owner in [issue #9](https://github.com/Maloyroyorko/ReconBuster/issues/9). The gate covers synthetic replay only; M10 is not started.
