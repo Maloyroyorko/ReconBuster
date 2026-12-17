@@ -2,8 +2,8 @@
 
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
-**Status:** 9/28 complete (32.1% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy and synthetic provider replay only)  
-**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09 | **Current:** M10 in progress | **Next:** M11 planned and not started  
+**Status:** 10/28 complete (35.7% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy, synthetic provider replay and controlled DNS fixture inventory only)  
+**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10 | **Next:** M11 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -19,7 +19,7 @@
 | M07 | Adapter SDK and capability registry | M03–M06 | Complete | Mock result contract v1, three fixture-only capabilities, six result states, bounds and context validation; 99/99 tests locally and on both hosted workflows. [Evidence](m07-verification.md), [issue #7](https://github.com/Maloyroyorko/ReconBuster/issues/7). |
 | M08 | Network policy and proxy configuration | M04–M07 | Complete | Versioned offline in-process routing policy; default disabled, fresh scope evaluation, required-route failure blocks without fallback, no credential references in results/logs. 123/123 tests in local and both hosted environments. [Evidence](m08-verification.md), [issue #8](https://github.com/Maloyroyorko/ReconBuster/issues/8). |
 | M09 | Public provider ingestion | M05–M08 | Complete | Bounded synthetic provider replay, simulated quota/key handling, age buckets, duplicate detection and atomic batch rejection, explicit failures. 147/147 tests in local and both hosted environments. [Evidence](m09-verification.md), [issue #9](https://github.com/Maloyroyorko/ReconBuster/issues/9). |
-| M10 | DNS and candidate assets | M09 | In progress | Controlled fixtures for DNS metadata, wildcard observations, IPv6 and stale records; candidates not auto-authorized. |
+| M10 | DNS and candidate assets | M09 | Complete | Controlled DNS fixture types, canonical IPv4/IPv6, explicit wildcard distinction, stale TTL, deduplication, unreviewed/not-authorized candidates with linked evidence. 170/170 local and both hosted tests. [Evidence](m10-verification.md), [issue #10](https://github.com/Maloyroyorko/ReconBuster/issues/10). |
 | M11 | Authorized DNS and service observations | M08–M10 | Planned | Controlled local fixtures assert authorized targets, metadata-only collection and budgets. |
 | M12 | HTTP and edge fingerprint inventory | M11 | Planned | Fixtures distinguish status/redirects, metadata and uncertain provider fingerprints; blocked off-scope destinations. |
 | M13 | Historical URL and archive inventory | M09–M12 | Planned | Archive import, historical/current distinction, meaningful URL variation and normalized records. |
@@ -127,3 +127,10 @@ M09 was opened separately by the owner in [issue #9](https://github.com/Maloyroy
 - Offline synthetic provider replay only: no real providers or credentials, network, DNS or candidate asset discovery. M10 remains planned and not started.
 
 M10 was opened separately by the owner in [issue #10](https://github.com/Maloyroyorko/ReconBuster/issues/10). The gate covers controlled DNS metadata and candidate assets; M11 is not started.
+
+
+### M10 completion evidence — 2026-12-18
+
+- [Implementation commit](https://github.com/Maloyroyorko/ReconBuster/commit/86d63042bf4000f49b4582e62ba23d5f380313c4), [issue #10](https://github.com/Maloyroyorko/ReconBuster/issues/10), [verification](m10-verification.md), [DNS inventory contract](dns-inventory.md) and [synthetic fixture](../tests/fixtures/dns/inventory.json).
+- Seven added/changed implementation files matched local blob hashes. 170/170 tests passed locally, [hosted baseline](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50125218119) and [pinned Kali](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50125220425), including all 23 new DNS tests. Kali package inventory matches M03.
+- Controlled fixture DNS metadata only; no actual DNS resolution, wildcard probing, candidate auto-authorization, service observations or M11 work. M11 remains planned and not started.
