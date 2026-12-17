@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "source_ref": "fixture-dns-example",
+  "records": [
+    {"owner": "APP.Example.Test.", "rrtype": "A", "value": "192.0.2.10", "priority": null, "ttl": 3600, "observed_at": "2026-01-02T03:00:00Z"},
+    {"owner": "app.example.test", "rrtype": "AAAA", "value": "2001:0db8:0:0:0:0:0:10", "priority": null, "ttl": 3600, "observed_at": "2026-01-02T03:00:00Z"},
+    {"owner": "alias.example.test", "rrtype": "CNAME", "value": "app.example.test.", "priority": null, "ttl": 120, "observed_at": "2026-01-02T03:00:00Z"},
+    {"owner": "*.example.test", "rrtype": "A", "value": "198.51.100.20", "priority": null, "ttl": 3600, "observed_at": "2026-01-02T03:00:00Z"},
+    {"owner": "example.test", "rrtype": "MX", "value": "mail.example.test", "priority": 10, "ttl": 3600, "observed_at": "2026-01-02T03:00:00Z"},
+    {"owner": "example.test", "rrtype": "NS", "value": "ns.example.test", "priority": null, "ttl": 3600, "observed_at": "2026-01-02T03:00:00Z"},
+    {"owner": "example.test", "rrtype": "TXT", "value": "fixture-txt-example", "priority": null, "ttl": 0, "observed_at": "2026-01-02T03:00:00Z"}
+  ]
+}
