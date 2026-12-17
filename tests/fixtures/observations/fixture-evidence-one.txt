@@ -1,0 +1,2 @@
+Synthetic ReconBuster observation fixture.
+No real target, personal data, credentials or raw assessment evidence.

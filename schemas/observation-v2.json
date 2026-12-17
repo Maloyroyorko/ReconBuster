@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:reconbuster:observation:v2",
+  "title": "ReconBuster synthetic observation v2",
+  "description": "Offline fixture metadata only; semantic constraints require ReconBuster validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "project_key",
+    "sensitivity",
+    "asset",
+    "observation",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 2
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "offline_fixture"
+      ]
+    },
+    "project_key": {
+      "type": "string",
+      "pattern": "^fixture-[a-z0-9][a-z0-9-]{0,54}$"
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "public",
+        "internal",
+        "restricted"
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "sensitivity",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "application",
+            "domain",
+            "address",
+            "endpoint",
+            "artifact",
+            "unknown"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^fixture-[a-z0-9][a-z0-9-]{0,54}$"
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "restricted"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^asset_[0-9a-f]{64}$"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "state",
+        "confidence",
+        "temporal_status",
+        "observed_at",
+        "sensitivity",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "asset_inventory",
+            "metadata",
+            "coverage"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "not_observed",
+            "not_assessed",
+            "unavailable",
+            "ambiguous"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "temporal_status": {
+          "type": "string",
+          "enum": [
+            "current",
+            "historical",
+            "unknown"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "restricted"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^observation_[0-9a-f]{64}$"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_kind",
+        "source_ref",
+        "collected_at",
+        "evidence"
+      ],
+      "properties": {
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "synthetic_fixture"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^fixture-[a-z0-9][a-z0-9-]{0,54}$"
+        },
+        "collected_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "sha256",
+            "sensitivity",
+            "id"
+          ],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^fixture-[a-z0-9][a-z0-9-]{0,54}$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "sensitivity": {
+              "type": "string",
+              "enum": [
+                "public",
+                "internal",
+                "restricted"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^evidence_[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

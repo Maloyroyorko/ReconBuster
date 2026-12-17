@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "sensitivity": "internal",
+  "asset": {
+    "kind": "endpoint",
+    "key": "fixture-asset-one",
+    "sensitivity": "public"
+  },
+  "observation": {
+    "kind": "metadata",
+    "state": "observed",
+    "confidence": "medium",
+    "temporal_status": "historical",
+    "observed_at": "2026-01-02T03:04:05Z",
+    "sensitivity": "internal"
+  },
+  "provenance": {
+    "source_kind": "synthetic_fixture",
+    "source_ref": "fixture-source-one",
+    "collected_at": "2026-01-02T04:05:06Z",
+    "evidence": {
+      "ref": "fixture-evidence-one",
+      "sha256": "924826c80bb1009a901eb1e7d8fe09acf18ba1d0bcb0b1269b35e26d7e33983f",
+      "sensitivity": "internal"
+    }
+  }
+}

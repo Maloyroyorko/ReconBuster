@@ -1,0 +1,32 @@
+{
+  "asset": {
+    "id": "asset_1295ac4c359d2848d7b5b0fcc2668ec260e6bb74399677a954dc6c418feb4b89",
+    "key": "fixture-asset-one",
+    "kind": "endpoint",
+    "sensitivity": "public"
+  },
+  "mode": "offline_fixture",
+  "observation": {
+    "confidence": "medium",
+    "id": "observation_c7b5be8393d019cc540f50cef82b62ddb655688f71f1e24fa198787433656638",
+    "kind": "metadata",
+    "observed_at": "2026-01-02T03:04:05Z",
+    "sensitivity": "internal",
+    "state": "observed",
+    "temporal_status": "historical"
+  },
+  "project_key": "fixture-project-alpha",
+  "provenance": {
+    "collected_at": "2026-01-02T04:05:06Z",
+    "evidence": {
+      "id": "evidence_d349f8fcba88cbdf219245f2ed8b57173e9dfee11c8b7bc626a9809b33b476af",
+      "ref": "fixture-evidence-one",
+      "sensitivity": "internal",
+      "sha256": "924826c80bb1009a901eb1e7d8fe09acf18ba1d0bcb0b1269b35e26d7e33983f"
+    },
+    "source_kind": "synthetic_fixture",
+    "source_ref": "fixture-source-one"
+  },
+  "schema_version": 2,
+  "sensitivity": "internal"
+}
