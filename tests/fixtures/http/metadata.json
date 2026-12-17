@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "target_id": "fixture-app",
+  "status": "ok",
+  "data": {
+    "status_code": 200,
+    "redirect_target": null,
+    "headers": {
+      "content-security-policy": "present",
+      "strict-transport-security": "absent",
+      "x-frame-options": "unknown",
+      "x-content-type-options": "unknown",
+      "referrer-policy": "unknown",
+      "permissions-policy": "unknown"
+    },
+    "content_kind": "html",
+    "content_length": 128,
+    "observed_at": "2026-01-02T03:00:00Z",
+    "source_ref": "fixture-http-example",
+    "edge_hints": [
+      {
+        "kind": "cdn",
+        "provider": "fixture-provider-alpha",
+        "source": "fixture_header_tag"
+      },
+      {
+        "kind": "waf",
+        "provider": "fixture-provider-beta",
+        "source": "fixture_metadata_tag"
+      }
+    ]
+  }
+}
