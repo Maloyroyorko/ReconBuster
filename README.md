@@ -14,7 +14,7 @@ Kali-first · Deterministic · AI-free · Local-first
 
 </div>
 
-> **Development status:** Offline observation model and schemas in progress. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
+> **Development status:** Offline observation model and schemas verified. This README documents the planned architecture and capabilities, not an installed or operational reconnaissance engine. No live assessment capability has been implemented or tested.
 
 ## Overview
 
@@ -112,7 +112,7 @@ Reports will use a black-and-white Web Security Insights design, including reali
 
 ## Development status
 
-**Status: 4 of 28 milestones completed (14.3% by gate count).** M01–M04 are complete; no operational runtime is implemented. M02's [baseline verification](docs/m02-verification.md) and [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2) record the passing offline smoke suite. M03 verified the [pinned Kali development fixture](docs/kali-environment.md) and [dependency manifest](environment/tool-manifest.json); [verification evidence](docs/m03-verification.md) and [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3) record the results. M04's [offline scope evaluator](docs/scope-policy.md) is verified: 36/36 tests passed locally, on the hosted baseline, and inside the pinned Kali fixture after registry recovery ([M04 verification](docs/m04-verification.md), [issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4)). M05 is in progress ([issue #5](https://github.com/Maloyroyorko/ReconBuster/issues/5)); M06 remains planned. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
+**Status: 5 of 28 milestones completed (17.9% by gate count).** M01–M05 are complete; no operational runtime is implemented. M02's [baseline verification](docs/m02-verification.md) and [issue #2](https://github.com/Maloyroyorko/ReconBuster/issues/2) record the passing offline smoke suite. M03 verified the [pinned Kali development fixture](docs/kali-environment.md) and [dependency manifest](environment/tool-manifest.json); [verification evidence](docs/m03-verification.md) and [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3) record the results. M04's [offline scope evaluator](docs/scope-policy.md) is verified: 36/36 tests passed locally, on the hosted baseline, and inside the pinned Kali fixture after registry recovery ([M04 verification](docs/m04-verification.md), [issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4)). M05 verified [versioned observation schemas, stable IDs, provenance, sensitivity and explicit migration](docs/observation-model.md); 58/58 tests passed locally, on the hosted baseline and within the pinned Kali fixture ([M05 evidence](docs/m05-verification.md), [issue #5](https://github.com/Maloyroyorko/ReconBuster/issues/5)). M06 awaits the owner's explicit instruction. See the [live milestone ledger](docs/milestones.md), [project charter](docs/charter.md) and [M01 evidence issue](https://github.com/Maloyroyorko/ReconBuster/issues/1). Implementation gates require actual implementation, appropriate tests, documentation and review evidence.
 
 | ID | Milestone | Status |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Reports will use a black-and-white Web Security Insights design, including reali
 | M02 | Repository baseline | Complete |
 | M03 | Kali environment and tool manifest | Complete |
 | M04 | Authorization and scope engine | Complete |
-| M05 | Observation model and schemas | In progress |
+| M05 | Observation model and schemas | Complete |
 | M06 | Workflow state and local storage | Planned |
 | M07 | Adapter SDK and capability registry | Planned |
 | M08 | Network policy and proxy configuration | Planned |
