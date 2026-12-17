@@ -6,7 +6,7 @@ Owner: **Maloy Roy Orko — Web Security Insights**.
 
 | Path | Purpose |
 | --- | --- |
-| `src/reconbuster/` | Development namespace; pure offline scope and observation model, no live runtime. |
+| `src/reconbuster/` | Development namespace; pure offline scope, observation model and synthetic SQLite fixture store, no live runtime. |
 | `config/` | Versioned scope-policy documentation; no live configuration. |
 | `tests/` | Standard-library tests. |
 | `schemas/` | Versioned synthetic observation JSON Schema documents. |
@@ -25,13 +25,15 @@ python3 -I -B -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 No package installation, reconnaissance tools, provider keys, proxy settings or
-target access are needed. Tests inspect repository metadata, fixture records, pure scope decisions and observation validation/migration; no target access occurs.
+target access are needed. Tests inspect repository metadata, fixture records, pure scope decisions observation validation/migration and temporary SQLite fixture storage; no target access occurs.
 The GitHub Actions workflow uses an Ubuntu hosted runner solely for this baseline
 test; this is not Kali compatibility evidence. Checkout requires ordinary GitHub
 infrastructure; the smoke suite itself performs no network calls. CI grants only
 read access to repository contents and does not persist checkout credentials.
 
 The Python version floor is selected for standard-library TOML parsing. See the [Kali development fixture](kali-environment.md) and [tool manifest](../environment/tool-manifest.json) for the separate M03 build, version inventory and supported fixture platform. The baseline Ubuntu job is not Kali evidence. Packaging and a runnable CLI are later gates.
+
+See the [fixture workflow and local storage](workflow-storage.md) for M06 transactions and recovery.
 
 See the [observation model](observation-model.md) for M05 record contracts, IDs and migration.
 

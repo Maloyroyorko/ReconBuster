@@ -84,6 +84,7 @@ class EnvironmentBaseline(unittest.TestCase):
     def test_offline_container_wrapper(self):
         wrapper = (ROOT / "scripts/verify_fixture.sh").read_text()
         for option in ("--no-cache", "--network none", "--read-only",
-                       "--cap-drop ALL", "--security-opt no-new-privileges"):
+                       "--cap-drop ALL", "--security-opt no-new-privileges",
+                       "--tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"):
             self.assertIn(option, wrapper)
         self.assertIn("Package inventory drift", wrapper)
