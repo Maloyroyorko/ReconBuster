@@ -2,8 +2,8 @@
 
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
-**Status:** 5/28 complete (17.9% by gate count; charter, repository baseline, development fixture, offline scope evaluator and observation model only)  
-**Completed:** M01, M02, M03, M04, M05 | **Current:** M06 in progress | **Next:** M07 planned and not started  
+**Status:** 6/28 complete (21.4% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model and synthetic fixture storage only)  
+**Completed:** M01, M02, M03, M04, M05, M06 | **Next:** M07 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -15,7 +15,7 @@
 | M03 | Kali environment and tool manifest | M02 | Complete | Digest-pinned Kali fixture, 15 added package pins and matching whole package-version inventory; [tool manifest](../environment/tool-manifest.json), [verification](m03-verification.md), [issue #3](https://github.com/Maloyroyorko/ReconBuster/issues/3); 16/16 offline tests and both hosted locked-build CI checks passed. |
 | M04 | Authorization and scope engine | M01–M03 | Complete | Offline scope evaluator verified: versioned, default-deny policy; 48 synthetic fixture cases, 39 blocked before mock dispatch; 36/36 local, hosted baseline and pinned-Kali tests. Registry blockage resolved; package-version inventory matched the M03 lock. [Evidence](m04-verification.md), [issue #4](https://github.com/Maloyroyorko/ReconBuster/issues/4). |
 | M05 | Observation model and schemas | M04 | Complete | Versioned v1/v2 contracts; strict validation, explicit migration, deterministic project-scoped IDs, required provenance and sensitivity, fixture evidence integrity. 58/58 local, hosted baseline and pinned-Kali tests; [verification](m05-verification.md), [issue #5](https://github.com/Maloyroyorko/ReconBuster/issues/5). |
-| M06 | Workflow state and local storage | M05 | In progress | Interrupted fixture resumes; identical input creates same semantic records; no duplicate completed tasks. |
+| M06 | Workflow state and local storage | M05 | Complete | Interrupted fixture resumes; identical input creates same semantic records; no duplicate completed tasks. 77/77 tests in local, hosted and pinned Kali environments; see [M06 evidence](m06-verification.md). |
 | M07 | Adapter SDK and capability registry | M03–M06 | Planned | Mocked contracts for valid/malformed/empty/oversized/failed outputs; eligible modes documented. |
 | M08 | Network policy and proxy configuration | M04–M07 | Planned | Controlled local route fixture, required-route failure blocks, no silent fallback or credentials in logs. |
 | M09 | Public provider ingestion | M05–M08 | Planned | Synthetic provider replay, quotas, missing keys, stale/duplicate records, and explicit failure states. |
@@ -91,3 +91,10 @@ M04 completed without live transport or observation schemas; M05 was opened sepa
 - [Acceptance and verification report](m05-verification.md), [issue #5](https://github.com/Maloyroyorko/ReconBuster/issues/5).
 
 M05 completed without workflow state or persistent storage. M06 was opened separately by the owner in [issue #6](https://github.com/Maloyroyorko/ReconBuster/issues/6); no external adapters or real assessment were authorized.
+
+
+### M06 completion evidence — 2026-12-17
+
+- [Issue #6](https://github.com/Maloyroyorko/ReconBuster/issues/6), [implementation commit](https://github.com/Maloyroyorko/ReconBuster/commit/3a63f2a4146b25778480c5cfbc7d54cbdc771732) and [verification record](m06-verification.md).
+- All 77 local tests passed; hosted [baseline](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50051996401) and [pinned Kali](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50051996485) independently passed all 77, including abrupt transaction interruption and resume. The pinned package inventory matches M03.
+- The implementation is limited to private, local, synthetic fixture records. No operational assessment capability or adapter SDK was implemented. M07 remains planned, not started.
