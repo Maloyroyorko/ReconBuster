@@ -64,3 +64,5 @@ See [API and identity inventory](api-identity-inventory.md) for M16 fixed synthe
 See [exposure inventory](exposure-inventory.md) for M17 fixed fictional repository metadata and pre-labeled indicator redaction.
 
 See [cloud context inventory](cloud-context-inventory.md) for M18 fixed fictional owner-export, role-contact and advisory context metadata.
+
+See [posture inventory](posture-inventory.md) for M19 fixed fictional header, TLS and DNS review observations.

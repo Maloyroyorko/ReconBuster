@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {
+      "kind": "header",
+      "label": "fixture-header-one",
+      "source_kind": "header_review_fixture",
+      "metadata": {
+        "control_label": "fixture-content-policy",
+        "observation": "control_present"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "header",
+      "label": "fixture-header-two",
+      "source_kind": "header_review_fixture",
+      "metadata": {
+        "control_label": "fixture-content-policy",
+        "observation": "control_missing"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "header",
+      "label": "fixture-header-three",
+      "source_kind": "header_review_fixture",
+      "metadata": {
+        "control_label": "fixture-content-policy",
+        "observation": "unknown"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "tls",
+      "label": "fixture-tls-one",
+      "source_kind": "tls_review_fixture",
+      "metadata": {
+        "control_label": "fixture-certificate-review",
+        "observation": "control_present"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "tls",
+      "label": "fixture-tls-two",
+      "source_kind": "tls_review_fixture",
+      "metadata": {
+        "control_label": "fixture-certificate-review",
+        "observation": "unknown"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "dns",
+      "label": "fixture-dns-one",
+      "source_kind": "dns_review_fixture",
+      "metadata": {
+        "review_label": "fixture-ownership-review",
+        "observation": "manual_review_requested"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "dns",
+      "label": "fixture-dns-two",
+      "source_kind": "dns_review_fixture",
+      "metadata": {
+        "review_label": "fixture-ownership-review",
+        "observation": "no_review_label_supplied"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "header",
+      "label": "fixture-header-two",
+      "source_kind": "header_review_fixture",
+      "metadata": {
+        "control_label": "fixture-content-policy",
+        "observation": "control_missing"
+      },
+      "source_ref": "fixture-review-two",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "dns",
+      "label": "fixture-dns-one",
+      "source_kind": "dns_review_fixture",
+      "metadata": {
+        "review_label": "fixture-ownership-review",
+        "observation": "manual_review_requested"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}
