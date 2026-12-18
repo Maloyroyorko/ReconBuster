@@ -62,3 +62,5 @@ See [artifact inventory](artifact-inventory.md) for M15 fixed specimen hashes, a
 See [API and identity inventory](api-identity-inventory.md) for M16 fixed synthetic contract/HAR metadata and value redaction.
 
 See [exposure inventory](exposure-inventory.md) for M17 fixed fictional repository metadata and pre-labeled indicator redaction.
+
+See [cloud context inventory](cloud-context-inventory.md) for M18 fixed fictional owner-export, role-contact and advisory context metadata.

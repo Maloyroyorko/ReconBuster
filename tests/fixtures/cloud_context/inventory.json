@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {
+      "kind": "cloud",
+      "label": "fixture-storage-alpha",
+      "source_kind": "owner_export_fixture",
+      "metadata": {
+        "provider_label": "fixture-cloud",
+        "resource_type": "fixture-storage",
+        "region_label": "fixture-region-one"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "cloud",
+      "label": "fixture-compute-alpha",
+      "source_kind": "owner_export_fixture",
+      "metadata": {
+        "provider_label": "fixture-cloud",
+        "resource_type": "fixture-compute",
+        "region_label": "fixture-region-two"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "contact",
+      "label": "fixture-security-role",
+      "source_kind": "public_role_fixture",
+      "metadata": {
+        "role": "security",
+        "address": "security@example.test"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "contact",
+      "label": "fixture-privacy-role",
+      "source_kind": "public_role_fixture",
+      "metadata": {
+        "role": "privacy",
+        "address": "privacy@example.test"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "advisory",
+      "label": "fixture-advisory-alpha",
+      "source_kind": "advisory_context_fixture",
+      "metadata": {
+        "component_label": "fixture-component-alpha",
+        "advisory_label": "fixture-advisory-one",
+        "applicability": "not_assessed"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "advisory",
+      "label": "fixture-advisory-beta",
+      "source_kind": "advisory_context_fixture",
+      "metadata": {
+        "component_label": "fixture-component-beta",
+        "advisory_label": "fixture-advisory-two",
+        "applicability": "not_assessed"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "cloud",
+      "label": "fixture-storage-alpha",
+      "source_kind": "owner_export_fixture",
+      "metadata": {
+        "provider_label": "fixture-cloud",
+        "resource_type": "fixture-storage",
+        "region_label": "fixture-region-one"
+      },
+      "source_ref": "fixture-review-two",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "contact",
+      "label": "fixture-security-role",
+      "source_kind": "public_role_fixture",
+      "metadata": {
+        "role": "security",
+        "address": "security@example.test"
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}
