@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {
+      "repository_label": "fixture-repository-alpha",
+      "revision_label": "fixture-revision-one",
+      "artifact_label": "fixture-script-alpha",
+      "media": "fixture-javascript",
+      "indicator_status": "synthetic_indicator",
+      "marker": "SYNTHETIC ONLY - NOT A CREDENTIAL",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "repository_label": "fixture-repository-alpha",
+      "revision_label": "fixture-revision-two",
+      "artifact_label": "fixture-script-beta",
+      "media": "fixture-javascript",
+      "indicator_status": "no_indicator_supplied",
+      "marker": null,
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "repository_label": "fixture-repository-beta",
+      "revision_label": "fixture-revision-one",
+      "artifact_label": "fixture-text-alpha",
+      "media": "fixture-text",
+      "indicator_status": "synthetic_indicator",
+      "marker": "SYNTHETIC NOTE - NOT A CREDENTIAL",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "repository_label": "fixture-repository-alpha",
+      "revision_label": "fixture-revision-one",
+      "artifact_label": "fixture-script-alpha",
+      "media": "fixture-javascript",
+      "indicator_status": "synthetic_indicator",
+      "marker": "SYNTHETIC ONLY - NOT A CREDENTIAL",
+      "source_ref": "fixture-review-two",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "repository_label": "fixture-repository-alpha",
+      "revision_label": "fixture-revision-one",
+      "artifact_label": "fixture-script-alpha",
+      "media": "fixture-javascript",
+      "indicator_status": "synthetic_indicator",
+      "marker": "SYNTHETIC ONLY - NOT A CREDENTIAL",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}
