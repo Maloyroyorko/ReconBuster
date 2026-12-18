@@ -3,7 +3,7 @@
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
 **Status:** 20/28 complete (71.4% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy, synthetic provider replay, controlled DNS inventory, scope-gated local observations, HTTP/edge metadata, archive inventory, closed-world content, fixed artifact specimens, fixed API/identity fixtures, pre-labeled exposure metadata, fixed cloud/contact/advisory context, fixed posture review metadata and fixed graph/coverage fixtures only)  
-**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20 | **Next:** M21 planned and not started  
+**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20 | **Current:** M21 in progress | **Next:** M22 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -30,7 +30,7 @@
 | M18 | Cloud, contacts and advisory maps | M09–M17 | Complete | Fixed fictional owner-export cloud, role-contact and advisory context records, no verification, contact dispatch or resource mutation. 362/362 local and both hosted tests. [Evidence](m18-verification.md), [issue #18](https://github.com/Maloyroyorko/ReconBuster/issues/18). |
 | M19 | Posture and takeover indicators | M10–M18 | Complete | Fixed pre-labeled fictional header/TLS/DNS observations, missing control and manual review distinct from verified vulnerability or takeover assessment; no resource claims. 389/389 local and both hosted tests. [Evidence](m19-verification.md), [issue #19](https://github.com/Maloyroyorko/ReconBuster/issues/19). |
 | M20 | Correlation, asset graph and coverage | M05–M19 | Complete | Fixed fictional graph, deterministic deduplication, source evidence links and explicit coverage for all six fixture checks including absent/conflicting evidence. 417/417 local and both hosted tests. [Evidence](m20-verification.md), [issue #20](https://github.com/Maloyroyorko/ReconBuster/issues/20). |
-| M21 | Per-application exports and evidence vault | M20 | Planned | Two projects remain isolated; redacted unique records and semantic checksum reproducibility. |
+| M21 | Per-application exports and evidence vault | M20 | In progress | Two projects remain isolated; redacted unique records and semantic checksum reproducibility. |
 | M22 | PDF reports and dashboard | M21 | Planned | Reports render/open; totals reconcile to actual dataset, coverage limits visible, no synthetic live results. |
 | M23 | Regression and fixture benchmark | M04–M22 | Planned | Positive/negative synthetic fixtures, scoped local lab, classifier accuracy, repeatability, zero prohibited fixture requests. |
 | M24 | Security hardening and packaging | M03–M23 | Planned | Clean install, no embedded credentials, verified policy gates, SBOM, versioned release candidate. |
@@ -224,3 +224,5 @@ M20 was opened separately by the owner in [issue #20](https://github.com/Maloyro
 - [Implementation commit](https://github.com/Maloyroyorko/ReconBuster/commit/407445208eb9a6b07f5779c0f4697f401d98a085), [issue #20](https://github.com/Maloyroyorko/ReconBuster/issues/20), [verification](m20-verification.md), [correlation inventory contract](correlation-inventory.md).
 - Seven changed implementation files matched local Git blob hashes. 417/417 tests passed locally, [hosted baseline](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50286743925) and [pinned Kali](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50286743908), including 28 new tests. Kali package inventory matches M03.
 - Fixed graph and coverage fixtures only; no real asset correlation, earlier-module output integration, relationship inference, traversal, network or scheduling. M21 remains planned and not started.
+
+M21 was opened separately by the owner in [issue #21](https://github.com/Maloyroyorko/ReconBuster/issues/21). The gate covers isolated, redacted fixed fictional project bundles only; M22 is not started.

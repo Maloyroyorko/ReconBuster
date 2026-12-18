@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {
+      "project_key": "fixture-project-alpha",
+      "label": "fixture-document",
+      "title": "fixture-title-alpha",
+      "marker": "SYNTHETIC ALPHA - NOT PRIVATE DATA",
+      "source_ref": "fixture-alpha-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "project_key": "fixture-project-alpha",
+      "label": "fixture-document",
+      "title": "fixture-title-alpha",
+      "marker": "SYNTHETIC ALPHA - NOT PRIVATE DATA",
+      "source_ref": "fixture-alpha-two",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "project_key": "fixture-project-alpha",
+      "label": "fixture-note",
+      "title": "fixture-note-alpha",
+      "marker": null,
+      "source_ref": "fixture-alpha-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "project_key": "fixture-project-alpha",
+      "label": "fixture-document",
+      "title": "fixture-title-alpha",
+      "marker": "SYNTHETIC ALPHA - NOT PRIVATE DATA",
+      "source_ref": "fixture-alpha-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}

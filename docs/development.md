@@ -68,3 +68,5 @@ See [cloud context inventory](cloud-context-inventory.md) for M18 fixed fictiona
 See [posture inventory](posture-inventory.md) for M19 fixed fictional header, TLS and DNS review observations.
 
 See [correlation inventory](correlation-inventory.md) for M20 fixed fictional graph, evidence links and coverage states.
+
+See [fixture vault](fixture-vault.md) for M21 project-isolated canonical redacted bundle export and private local publication.
