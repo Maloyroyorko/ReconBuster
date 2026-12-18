@@ -2,8 +2,8 @@
 
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
-**Status:** 12/28 complete (42.9% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy, synthetic provider replay, controlled DNS inventory, scope-gated local observations and HTTP/edge metadata fixtures only)  
-**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12 | **Current:** M13 in progress | **Next:** M14 planned and not started  
+**Status:** 13/28 complete (46.4% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy, synthetic provider replay, controlled DNS inventory, scope-gated local observations, HTTP/edge metadata and archive inventory fixtures only)  
+**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13 | **Next:** M14 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -22,7 +22,7 @@
 | M10 | DNS and candidate assets | M09 | Complete | Controlled DNS fixture types, canonical IPv4/IPv6, explicit wildcard distinction, stale TTL, deduplication, unreviewed/not-authorized candidates with linked evidence. 170/170 local and both hosted tests. [Evidence](m10-verification.md), [issue #10](https://github.com/Maloyroyorko/ReconBuster/issues/10). |
 | M11 | Authorized DNS and service observations | M08–M10 | Complete | Fixed synthetic targets, fresh scope and route checks, metadata-only responses, bounded attempt accounting and fail-closed stop. 194/194 local and both hosted tests. [Evidence](m11-verification.md), [issue #11](https://github.com/Maloyroyorko/ReconBuster/issues/11). |
 | M12 | HTTP and edge fingerprint inventory | M11 | Complete | Final HTTP status classes, scope-checked redirects never followed, header presence-only metadata, unknown/unverified/ambiguous edge hints. 218/218 local and both hosted tests. [Evidence](m12-verification.md), [issue #12](https://github.com/Maloyroyorko/ReconBuster/issues/12). |
-| M13 | Historical URL and archive inventory | M09–M12 | In progress | Archive import, historical/current distinction, meaningful URL variation and normalized records. |
+| M13 | Historical URL and archive inventory | M09–M12 | Complete | Controlled archive import, historical/current-fixture distinction, conservative URL variation and deterministic capture grouping. 240/240 local and both hosted tests. [Evidence](m13-verification.md), [issue #13](https://github.com/Maloyroyorko/ReconBuster/issues/13). |
 | M14 | Content and crawl inventory | M08–M13 | Planned | Local fixtures prove approved links, methods and paths only; no state-changing navigation. |
 | M15 | JavaScript and artifact inventory | M13–M14 | Planned | Offline fixture parsing, hashes, source references, comments and metadata; no script execution. |
 | M16 | Parameter, API and identity maps | M13–M15 | Planned | Provided contract/HAR fixtures parse, sensitive values redacted; no live API actions. |
@@ -154,3 +154,10 @@ M12 was opened separately by the owner in [issue #12](https://github.com/Maloyro
 - Controlled local HTTP metadata fixtures only; no live HTTP/TLS connection, redirect follow, real vendor fingerprints, origin probing, or M13 archive work. M13 remains planned and not started.
 
 M13 was opened separately by the owner in [issue #13](https://github.com/Maloyroyorko/ReconBuster/issues/13). The gate covers controlled archive fixtures only; M14 is not started.
+
+
+### M13 completion evidence — 2026-12-18
+
+- [Implementation commit](https://github.com/Maloyroyorko/ReconBuster/commit/2a343c1f26d1f074bb8fbbc42bd9562a2c77644b), [issue #13](https://github.com/Maloyroyorko/ReconBuster/issues/13), [verification](m13-verification.md), [archive inventory contract](archive-inventory.md).
+- Seven added/changed implementation files matched local blob hashes. 240/240 tests passed locally, [hosted baseline](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50252869495) and [pinned Kali](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50252869365), including 22 new archive tests. Kali package inventory matches M03.
+- Controlled synthetic URL records only; no actual archive access, URL retrieval, live availability testing, scope promotion or follow-up. M14 remains planned and not started.
