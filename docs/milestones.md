@@ -3,7 +3,7 @@
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
 **Status:** 19/28 complete (67.9% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy, synthetic provider replay, controlled DNS inventory, scope-gated local observations, HTTP/edge metadata, archive inventory, closed-world content, fixed artifact specimens, fixed API/identity fixtures, pre-labeled exposure metadata, fixed cloud/contact/advisory context and fixed posture review metadata only)  
-**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19 | **Next:** M20 planned and not started  
+**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19 | **Current:** M20 in progress | **Next:** M21 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -29,7 +29,7 @@
 | M17 | Exposure and repository metadata | M15–M16 | Complete | Fixed pre-labeled fictional repository/artifact indicators, redacted marker values, no verification or credential validation. 335/335 local and both hosted tests. [Evidence](m17-verification.md), [issue #17](https://github.com/Maloyroyorko/ReconBuster/issues/17). |
 | M18 | Cloud, contacts and advisory maps | M09–M17 | Complete | Fixed fictional owner-export cloud, role-contact and advisory context records, no verification, contact dispatch or resource mutation. 362/362 local and both hosted tests. [Evidence](m18-verification.md), [issue #18](https://github.com/Maloyroyorko/ReconBuster/issues/18). |
 | M19 | Posture and takeover indicators | M10–M18 | Complete | Fixed pre-labeled fictional header/TLS/DNS observations, missing control and manual review distinct from verified vulnerability or takeover assessment; no resource claims. 389/389 local and both hosted tests. [Evidence](m19-verification.md), [issue #19](https://github.com/Maloyroyorko/ReconBuster/issues/19). |
-| M20 | Correlation, asset graph and coverage | M05–M19 | Planned | Deterministic dedup, source evidence links and explicit coverage state for every expected check. |
+| M20 | Correlation, asset graph and coverage | M05–M19 | In progress | Deterministic dedup, source evidence links and explicit coverage state for every expected check. |
 | M21 | Per-application exports and evidence vault | M20 | Planned | Two projects remain isolated; redacted unique records and semantic checksum reproducibility. |
 | M22 | PDF reports and dashboard | M21 | Planned | Reports render/open; totals reconcile to actual dataset, coverage limits visible, no synthetic live results. |
 | M23 | Regression and fixture benchmark | M04–M22 | Planned | Positive/negative synthetic fixtures, scoped local lab, classifier accuracy, repeatability, zero prohibited fixture requests. |
@@ -215,3 +215,5 @@ M19 was opened separately by the owner in [issue #19](https://github.com/Maloyro
 - [Implementation commit](https://github.com/Maloyroyorko/ReconBuster/commit/3281e88066e61452de470bedafb03f1a83712e01), [issue #19](https://github.com/Maloyroyorko/ReconBuster/issues/19), [verification](m19-verification.md), [posture inventory contract](posture-inventory.md).
 - Seven changed implementation files matched local Git blob hashes. 389/389 tests passed locally, [hosted baseline](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50278262975) and [pinned Kali](https://github.com/Maloyroyorko/ReconBuster/actions/runs/50278263023), including 27 new tests. Kali package inventory matches M03.
 - Fixed pre-labeled fictional metadata only; no live header/TLS/DNS checks, takeover detection, provider fingerprints, resource claims, mutation or follow-up. M20 remains planned and not started.
+
+M20 was opened separately by the owner in [issue #20](https://github.com/Maloyroyorko/ReconBuster/issues/20). The gate covers a fixed fictional graph and expected-check catalog only; M21 is not started.

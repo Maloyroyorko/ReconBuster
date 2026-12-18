@@ -66,3 +66,5 @@ See [exposure inventory](exposure-inventory.md) for M17 fixed fictional reposito
 See [cloud context inventory](cloud-context-inventory.md) for M18 fixed fictional owner-export, role-contact and advisory context metadata.
 
 See [posture inventory](posture-inventory.md) for M19 fixed fictional header, TLS and DNS review observations.
+
+See [correlation inventory](correlation-inventory.md) for M20 fixed fictional graph, evidence links and coverage states.

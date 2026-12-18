@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {
+      "kind": "node",
+      "label": "fixture-application",
+      "node_kind": "application",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "node",
+      "label": "fixture-document",
+      "node_kind": "document",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "node",
+      "label": "fixture-artifact",
+      "node_kind": "artifact",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "node",
+      "label": "fixture-review",
+      "node_kind": "review",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "edge",
+      "source_label": "fixture-application",
+      "relationship": "contains",
+      "target_label": "fixture-document",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "edge",
+      "source_label": "fixture-document",
+      "relationship": "references",
+      "target_label": "fixture-artifact",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "edge",
+      "source_label": "fixture-application",
+      "relationship": "has_review",
+      "target_label": "fixture-review",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "check",
+      "asset_label": "fixture-application",
+      "check_label": "fixture-inventory-review",
+      "state": "recorded",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "check",
+      "asset_label": "fixture-document",
+      "check_label": "fixture-content-review",
+      "state": "unavailable",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "check",
+      "asset_label": "fixture-artifact",
+      "check_label": "fixture-artifact-review",
+      "state": "not_applicable",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "check",
+      "asset_label": "fixture-review",
+      "check_label": "fixture-context-review",
+      "state": "recorded",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "check",
+      "asset_label": "fixture-review",
+      "check_label": "fixture-context-review",
+      "state": "unavailable",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "node",
+      "label": "fixture-application",
+      "node_kind": "application",
+      "source_ref": "fixture-review-two",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "node",
+      "label": "fixture-application",
+      "node_kind": "application",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}
