@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {
+      "fixture_id": "fixture-script-alpha",
+      "media": "fixture-javascript",
+      "content": "// fixture-note-alpha\nconst label = \"// fixture-not-a-comment\";\n/* fixture-block-alpha */\n",
+      "source_fixture": "fixture-home",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "fixture_id": "fixture-script-beta",
+      "media": "fixture-javascript",
+      "content": "/* fixture-block-beta */\nconst sample = 7;\n// fixture-note-beta\n",
+      "source_fixture": "fixture-guide",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "fixture_id": "fixture-text-alpha",
+      "media": "fixture-text",
+      "content": "Sample fictional note.\n// fixture-not-a-comment\n",
+      "source_fixture": "fixture-about",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "fixture_id": "fixture-script-alpha",
+      "media": "fixture-javascript",
+      "content": "// fixture-note-alpha\nconst label = \"// fixture-not-a-comment\";\n/* fixture-block-alpha */\n",
+      "source_fixture": "fixture-guide",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "fixture_id": "fixture-script-alpha",
+      "media": "fixture-javascript",
+      "content": "// fixture-note-alpha\nconst label = \"// fixture-not-a-comment\";\n/* fixture-block-alpha */\n",
+      "source_fixture": "fixture-home",
+      "source_ref": "fixture-review-two",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "fixture_id": "fixture-script-alpha",
+      "media": "fixture-javascript",
+      "content": "// fixture-note-alpha\nconst label = \"// fixture-not-a-comment\";\n/* fixture-block-alpha */\n",
+      "source_fixture": "fixture-home",
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}
