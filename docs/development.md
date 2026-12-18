@@ -70,3 +70,5 @@ See [posture inventory](posture-inventory.md) for M19 fixed fictional header, TL
 See [correlation inventory](correlation-inventory.md) for M20 fixed fictional graph, evidence links and coverage states.
 
 See [fixture vault](fixture-vault.md) for M21 project-isolated canonical redacted bundle export and private local publication.
+
+See [fixture reporting](fixture-reporting.md) for M22 branded PDF and static offline dashboard from redacted M21 data.
