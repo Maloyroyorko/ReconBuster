@@ -54,3 +54,5 @@ See the [observation model](observation-model.md) for M05 record contracts, IDs 
 See the [offline scope policy](scope-policy.md) for M04 decisions and synthetic dispatch tests.
 
 See the [milestone ledger](milestones.md) and [security policy](../SECURITY.md).
+
+See [content inventory](content-inventory.md) for the M14 closed-world page and link metadata fixture contract.

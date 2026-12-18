@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {"kind":"page","fixture_id":"fixture-home","path":"/","method":"GET","media":"fixture-document","source_ref":"fixture-review-one","observed_at":"2026-01-01T00:00:00Z"},
+    {"kind":"page","fixture_id":"fixture-guide","path":"/guide","method":"GET","media":"fixture-text","source_ref":"fixture-review-one","observed_at":"2026-01-01T00:00:00Z"},
+    {"kind":"link","fixture_id":"fixture-guide","path":"/guide","method":"GET","source_fixture":"fixture-home","source_ref":"fixture-review-one","observed_at":"2026-01-01T00:00:00Z"},
+    {"kind":"link","fixture_id":"fixture-about","path":"/about","method":"GET","source_fixture":"fixture-home","source_ref":"fixture-review-one","observed_at":"2026-01-01T00:00:00Z"},
+    {"kind":"link","fixture_id":"fixture-home","path":"/","method":"HEAD","source_fixture":"fixture-guide","source_ref":"fixture-review-one","observed_at":"2026-01-01T00:00:00Z"},
+    {"kind":"link","fixture_id":"fixture-guide","path":"/guide","method":"GET","source_fixture":"fixture-home","source_ref":"fixture-review-two","observed_at":"2026-01-01T00:00:00Z"},
+    {"kind":"link","fixture_id":"fixture-guide","path":"/guide","method":"GET","source_fixture":"fixture-home","source_ref":"fixture-review-one","observed_at":"2026-01-01T00:00:00Z"}
+  ]
+}
