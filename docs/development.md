@@ -58,3 +58,5 @@ See the [milestone ledger](milestones.md) and [security policy](../SECURITY.md).
 See [content inventory](content-inventory.md) for the M14 closed-world page and link metadata fixture contract.
 
 See [artifact inventory](artifact-inventory.md) for M15 fixed specimen hashes, annotation labels and source provenance.
+
+See [API and identity inventory](api-identity-inventory.md) for M16 fixed synthetic contract/HAR metadata and value redaction.

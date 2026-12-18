@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {
+      "kind": "contract",
+      "document": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "Fixture catalog",
+          "version": "1"
+        },
+        "paths": {
+          "/fixture-items": {
+            "get": {
+              "operationId": "fixture-list",
+              "parameters": [
+                {
+                  "name": "fixture-filter",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "security": [
+                {
+                  "fixture-session": []
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Fixture only"
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "securitySchemes": {
+            "fixture-session": {
+              "type": "apiKey",
+              "in": "header",
+              "name": "fixture-session"
+            }
+          }
+        }
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "har",
+      "document": {
+        "log": {
+          "version": "1.2",
+          "creator": {
+            "name": "fixture-review",
+            "version": "1"
+          },
+          "entries": [
+            {
+              "startedDateTime": "2026-01-01T00:00:00Z",
+              "time": 1,
+              "request": {
+                "method": "GET",
+                "url": "https://api.example.test/fixture-items?fixture-filter=fixture-value-one",
+                "httpVersion": "HTTP/1.1",
+                "headers": [
+                  {
+                    "name": "fixture-session",
+                    "value": "fixture-private-marker"
+                  }
+                ],
+                "queryString": [
+                  {
+                    "name": "fixture-filter",
+                    "value": "fixture-value-one"
+                  }
+                ],
+                "cookies": [],
+                "headersSize": -1,
+                "bodySize": 0
+              },
+              "response": {
+                "status": 200,
+                "statusText": "OK",
+                "httpVersion": "HTTP/1.1",
+                "headers": [],
+                "cookies": [],
+                "content": {
+                  "size": 0,
+                  "mimeType": "text/plain"
+                },
+                "redirectURL": "",
+                "headersSize": -1,
+                "bodySize": 0
+              },
+              "cache": {},
+              "timings": {
+                "send": 0,
+                "wait": 1,
+                "receive": 0
+              }
+            }
+          ]
+        }
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "har",
+      "document": {
+        "log": {
+          "version": "1.2",
+          "creator": {
+            "name": "fixture-review",
+            "version": "1"
+          },
+          "entries": [
+            {
+              "startedDateTime": "2026-01-01T00:00:00Z",
+              "time": 1,
+              "request": {
+                "method": "GET",
+                "url": "https://api.example.test/fixture-items?fixture-filter=fixture-value-one",
+                "httpVersion": "HTTP/1.1",
+                "headers": [
+                  {
+                    "name": "fixture-session",
+                    "value": "fixture-private-marker"
+                  }
+                ],
+                "queryString": [
+                  {
+                    "name": "fixture-filter",
+                    "value": "fixture-value-one"
+                  }
+                ],
+                "cookies": [],
+                "headersSize": -1,
+                "bodySize": 0
+              },
+              "response": {
+                "status": 200,
+                "statusText": "OK",
+                "httpVersion": "HTTP/1.1",
+                "headers": [],
+                "cookies": [],
+                "content": {
+                  "size": 0,
+                  "mimeType": "text/plain"
+                },
+                "redirectURL": "",
+                "headersSize": -1,
+                "bodySize": 0
+              },
+              "cache": {},
+              "timings": {
+                "send": 0,
+                "wait": 1,
+                "receive": 0
+              }
+            }
+          ]
+        }
+      },
+      "source_ref": "fixture-review-two",
+      "observed_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "kind": "har",
+      "document": {
+        "log": {
+          "version": "1.2",
+          "creator": {
+            "name": "fixture-review",
+            "version": "1"
+          },
+          "entries": [
+            {
+              "startedDateTime": "2026-01-01T00:00:00Z",
+              "time": 1,
+              "request": {
+                "method": "GET",
+                "url": "https://api.example.test/fixture-items?fixture-filter=fixture-value-one",
+                "httpVersion": "HTTP/1.1",
+                "headers": [
+                  {
+                    "name": "fixture-session",
+                    "value": "fixture-private-marker"
+                  }
+                ],
+                "queryString": [
+                  {
+                    "name": "fixture-filter",
+                    "value": "fixture-value-one"
+                  }
+                ],
+                "cookies": [],
+                "headersSize": -1,
+                "bodySize": 0
+              },
+              "response": {
+                "status": 200,
+                "statusText": "OK",
+                "httpVersion": "HTTP/1.1",
+                "headers": [],
+                "cookies": [],
+                "content": {
+                  "size": 0,
+                  "mimeType": "text/plain"
+                },
+                "redirectURL": "",
+                "headersSize": -1,
+                "bodySize": 0
+              },
+              "cache": {},
+              "timings": {
+                "send": 0,
+                "wait": 1,
+                "receive": 0
+              }
+            }
+          ]
+        }
+      },
+      "source_ref": "fixture-review-one",
+      "observed_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}
