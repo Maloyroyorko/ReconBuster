@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "mode": "offline_fixture",
+  "project_key": "fixture-project-alpha",
+  "records": [
+    {"url": "HTTPS://APP.EXAMPLE.TEST:443/public", "source_kind": "archive", "source_ref": "fixture-archive-one", "observed_at": "2025-01-02T00:00:00Z"},
+    {"url": "https://app.example.test/public", "source_kind": "archive", "source_ref": "fixture-archive-one", "observed_at": "2025-01-02T00:00:00Z"},
+    {"url": "https://app.example.test/public", "source_kind": "current_fixture", "source_ref": "fixture-current-one", "observed_at": "2026-01-02T03:00:00Z"},
+    {"url": "https://app.example.test/public/", "source_kind": "archive", "source_ref": "fixture-archive-one", "observed_at": "2025-01-02T00:00:00Z"},
+    {"url": "https://app.example.test/public?fixture-page=fixture-one&fixture-page=fixture-two", "source_kind": "archive", "source_ref": "fixture-archive-two", "observed_at": "2025-01-03T00:00:00Z"},
+    {"url": "https://app.example.test/public?fixture-page=fixture-two&fixture-page=fixture-one", "source_kind": "archive", "source_ref": "fixture-archive-two", "observed_at": "2025-01-03T00:00:00Z"}
+  ]
+}
