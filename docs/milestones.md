@@ -2,8 +2,8 @@
 
 **Owner:** Maloy Roy Orko — Web Security Insights  
 **Plan revision:** 1.0  
-**Status:** 22/28 complete (78.6% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy, synthetic provider replay, controlled DNS inventory, scope-gated local observations, HTTP/edge metadata, archive inventory, closed-world content, fixed artifact specimens, fixed API/identity fixtures, pre-labeled exposure metadata, fixed cloud/contact/advisory context, fixed posture review metadata, fixed graph/coverage fixtures, isolated redacted fixture exports and fixed fixture reports only)  
-**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22 | **Next:** M23 in progress; M24 not started  
+**Status:** 23/28 complete (82.1% by gate count; charter, repository baseline, development fixture, offline scope evaluator, observation model, synthetic fixture storage, mock adapter SDK, synthetic routing policy, synthetic provider replay, controlled DNS inventory, scope-gated local observations, HTTP/edge metadata, archive inventory, closed-world content, fixed artifact specimens, fixed API/identity fixtures, pre-labeled exposure metadata, fixed cloud/contact/advisory context, fixed posture review metadata, fixed graph/coverage fixtures, isolated redacted fixture exports, fixed fixture reports and controlled authorization/report benchmark only)  
+**Completed:** M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23 | **Next:** M24 planned and not started  
 **Source of truth:** this ledger plus linked GitHub issue/commit/test evidence.
 
 ## Gates
@@ -32,7 +32,7 @@
 | M20 | Correlation, asset graph and coverage | M05–M19 | Complete | Fixed fictional graph, deterministic deduplication, source evidence links and explicit coverage for all six fixture checks including absent/conflicting evidence. 417/417 local and both hosted tests. [Evidence](m20-verification.md), [issue #20](https://github.com/Maloyroyorko/ReconBuster/issues/20). |
 | M21 | Per-application exports and evidence vault | M20 | Complete | Two fixed fictional projects isolated; canonical redacted bundles, unique evidence, reproducible semantic checksums and private local non-overwriting publication. 445/445 local and both hosted tests. [Evidence](m21-verification.md), [issue #21](https://github.com/Maloyroyorko/ReconBuster/issues/21). |
 | M22 | PDF reports and dashboard | M21 | Complete | Monochrome PDF and static HTML from fixed M21 bundles, totals reconciled, coverage limits visible. PDFs opened/rendered; HTML parsed, browser visual check unavailable. 460/460 local and both hosted tests. [Evidence](m22-verification.md), [issue #22](https://github.com/Maloyroyorko/ReconBuster/issues/22). |
-| M23 | Regression and fixture benchmark | M04–M22 | In progress | Positive/negative synthetic fixtures, scoped local lab, classifier accuracy, repeatability, zero prohibited fixture requests. |
+| M23 | Regression and fixture benchmark | M04–M22 | Complete | Fixed 52-case scope/report oracle, in-process mock lab, 52/52 exact classifications across three identical rounds, zero prohibited calls, 464/464 tests local and both hosted. [Evidence](m23-verification.md), [issue #23](https://github.com/Maloyroyorko/ReconBuster/issues/23). |
 | M24 | Security hardening and packaging | M03–M23 | Planned | Clean install, no embedded credentials, verified policy gates, SBOM, versioned release candidate. |
 | M25 | Alpha owner review | M23–M24 | Planned | Owner reviews exact offline/fixture evidence, documented limitations and enabled modes. |
 | M26 | Pilot approval and controlled rollout | M25 | Planned | Explicit owner approval, authorized policy/limits, validated stop controls and no unresolved blockers. |
@@ -244,3 +244,7 @@ M22 was opened separately by the owner in [issue #22](https://github.com/Maloyro
 - Both generated A4 PDFs opened/rendered with Poppler and visually inspected. Both final HTML documents parsed and counts reconciled; graphical browser visual review unavailable. Fixed fictional project data only, no live assessment reports or M23 work.
 
 M23 was opened in [issue #23](https://github.com/Maloyroyorko/ReconBuster/issues/23). Fixed offline scope decisions and redacted reports only; M24 not started.
+
+### M23 completion evidence — 2026-12-19
+
+- Fixed offline benchmark and full regression passed; [verification details](m23-verification.md). No live targets or outbound requests. M24 remains planned and not started.
