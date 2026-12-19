@@ -72,3 +72,5 @@ See [correlation inventory](correlation-inventory.md) for M20 fixed fictional gr
 See [fixture vault](fixture-vault.md) for M21 project-isolated canonical redacted bundle export and private local publication.
 
 See [fixture reporting](fixture-reporting.md) for M22 branded PDF and static offline dashboard from redacted M21 data.
+
+See [fixture benchmark](fixture-benchmark.md) for the M23 test-only authorization and reporting benchmark.
